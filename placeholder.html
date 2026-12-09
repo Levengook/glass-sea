@@ -783,6 +783,90 @@ main:has(.map-page.visible) { width:100vw; height:100dvh; min-height:100dvh; pad
 .portable-open-full:hover { color:var(--text); border-color:var(--accent); background:rgba(var(--accent-rgb),.08); }
 @media(max-width:520px) { .portable-dice { top:auto; right:12px; bottom:12px; width: min(290px, calc(100vw - 24px)); } .dice-portable-launch-row { margin-top:0; } }
 
+
+
+/* МОБИЛЬНАЯ АДАПТАЦИЯ И РЕЖИМ ПРОСМОТРА */
+.ui-toggle-button {
+    position:fixed; right:18px; bottom:18px; z-index:9999;
+    width:52px; height:52px; display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(var(--accent-rgb),.58); border-radius:50%;
+    background:rgba(3,13,26,.9); color:var(--text); font:24px Arial,sans-serif;
+    box-shadow:0 5px 24px rgba(0,0,0,.5),0 0 18px rgba(var(--accent-rgb),.2);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); cursor:pointer;
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.ui-toggle-button:active { transform:scale(.94); }
+body.ui-hidden .page-back-button { display:none !important; }
+body.ui-hidden .panel {
+    border-color:transparent !important; background:transparent !important;
+    box-shadow:none !important; backdrop-filter:none !important;
+}
+body.ui-hidden .panel > .decor-line,
+body.ui-hidden .panel > .page-title { display:none !important; }
+body.ui-hidden .map-toolbar,
+body.ui-hidden .map-help,
+body.ui-hidden #city-map-description,
+body.ui-hidden .map-info { display:none !important; }
+body.ui-hidden .portable-dice { display:none !important; }
+body.ui-hidden .map-stage { border-radius:0 !important; }
+
+@media(max-width:680px) {
+    body { min-height:100svh; }
+    main { min-height:100svh; align-items:flex-start; padding:58px 10px calc(22px + env(safe-area-inset-bottom)); }
+    .panel { width:100%; max-width:100%; padding:56px 16px 24px; border-radius:13px; }
+    .page-title { font-size:clamp(23px,7vw,29px); letter-spacing:1px; margin-bottom:14px; }
+    .description { font-size:14px; line-height:1.65; margin-bottom:20px; }
+    .page-back-button { top:9px; left:9px; min-height:42px; padding:8px 12px; font-size:13px; }
+    .back-button,.action-button { min-height:46px; padding:12px 16px; font-size:14px; touch-action:manipulation; }
+    .game-grid { grid-template-columns:1fr; gap:10px; margin-top:16px; }
+    .game-card { min-height:86px; padding:15px 13px; }
+    .game-card .game-icon { font-size:25px; margin-bottom:5px; }
+    .game-card strong { font-size:16px; }
+    .game-card small { font-size:11px; }
+    .world-grid { grid-template-columns:1fr; gap:12px; }
+    .world-card { min-height:100px; padding:18px 14px; }
+    .map-card-caption { padding:13px; }
+    .settings-section { padding:18px 0; }
+    .setting-row { gap:8px; }
+    .setting-control, .check-control { width:100%; max-width:100%; }
+    input[type="range"] { min-height:34px; }
+    .theme-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .settings-actions { flex-direction:column; align-items:stretch; }
+    .dice-portable-launch-row { margin:0 0 16px; }
+    .quick-dice { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+    .quick-dice button { min-height:46px; padding:10px 4px; font-size:14px; }
+    .dice-formula { min-height:48px; font-size:17px; }
+    .dice-builder { gap:12px; padding:13px; }
+    .dice-slider { min-height:34px; }
+    .dice-roll-row { gap:8px; }
+    .dice-mode-button { min-height:46px; font-size:12px; }
+    .dice-roll-row .action-button { min-height:52px; font-size:16px; }
+    .dice-result { min-height:190px; padding:20px 12px; }
+    .dice-history { max-height:220px; }
+    .map-toolbar { top:8px; left:8px; right:8px; max-width:none; gap:6px; padding:7px; }
+    .map-toolbar-group { gap:5px; }
+    .map-toolbar button { min-height:42px; padding:8px 10px; font-size:12px; }
+    #city-map-description { top:112px; left:8px; max-width:calc(100% - 16px); font-size:11px; }
+    .map-help { display:none; }
+    .map-info { right:72px; bottom:calc(12px + env(safe-area-inset-bottom)); width:calc(100% - 88px); max-width:330px; padding:11px 38px 11px 12px; }
+    .map-info strong { font-size:13px; }
+    .map-info p { font-size:11px; }
+    .map-info-close { width:34px; height:34px; top:5px; right:5px; }
+    .ui-toggle-button { right:12px; bottom:calc(14px + env(safe-area-inset-bottom)); width:50px; height:50px; }
+    .portable-dice { top:10px; right:10px; bottom:auto; width:min(280px,calc(100vw - 20px)); }
+}
+@media(max-width:380px) {
+    .panel { padding-left:12px; padding-right:12px; }
+    .map-toolbar { gap:4px; padding:5px; }
+    .map-toolbar button { min-height:40px; padding:7px 8px; font-size:11px; }
+    .map-info { right:68px; width:calc(100% - 82px); }
+}
+@media(orientation:landscape) and (max-height:520px) {
+    main { padding-top:12px; }
+    .panel { padding-top:48px; }
+    .ui-toggle-button { width:46px; height:46px; }
+}
+
 </style>
 </head>
 
@@ -1263,7 +1347,19 @@ main:has(.map-page.visible) { width:100vw; height:100dvh; min-height:100dvh; pad
     </div>
 </aside>
 
+<button type="button" class="ui-toggle-button" id="ui-toggle-button" onclick="toggleInterface()" aria-label="Скрыть интерфейс" aria-pressed="false" title="Скрыть интерфейс">◉</button>
+
 <script>
+
+function toggleInterface() {
+    const hidden = document.body.classList.toggle("ui-hidden");
+    const button = document.getElementById("ui-toggle-button");
+    button.textContent = hidden ? "☷" : "◉";
+    button.setAttribute("aria-pressed", String(hidden));
+    button.setAttribute("aria-label", hidden ? "Показать интерфейс" : "Скрыть интерфейс");
+    button.title = hidden ? "Показать интерфейс" : "Скрыть интерфейс";
+}
+
 
 /* =================================
    НАСТРОЙКИ ПО УМОЛЧАНИЮ
