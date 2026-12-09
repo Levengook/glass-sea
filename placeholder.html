@@ -785,17 +785,21 @@ main:has(.map-page.visible) { width:100vw; height:100dvh; min-height:100dvh; pad
 
 
 
-/* МОБИЛЬНАЯ АДАПТАЦИЯ И РЕЖИМ ПРОСМОТРА */
+/* ОБЩИЙ ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМА ПРОСМОТРА */
 .ui-toggle-button {
-    position:fixed; right:18px; bottom:18px; z-index:9999;
-    width:52px; height:52px; display:flex; align-items:center; justify-content:center;
-    border:1px solid rgba(var(--accent-rgb),.58); border-radius:50%;
-    background:rgba(3,13,26,.9); color:var(--text); font:24px Arial,sans-serif;
-    box-shadow:0 5px 24px rgba(0,0,0,.5),0 0 18px rgba(var(--accent-rgb),.2);
+    position:fixed; top:20px; right:22px; z-index:100000;
+    width:48px; height:48px; display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(var(--accent-rgb),.65); border-radius:50%;
+    background:rgba(3,13,26,.94); color:var(--text); font:23px Arial,sans-serif;
+    box-shadow:0 5px 24px rgba(0,0,0,.54),0 0 18px rgba(var(--accent-rgb),.24);
     backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); cursor:pointer;
     touch-action:manipulation; -webkit-tap-highlight-color:transparent;
 }
 .ui-toggle-button:active { transform:scale(.94); }
+body.ui-hidden .ui-toggle-button { display:flex !important; opacity:1 !important; visibility:visible !important; pointer-events:auto !important; }
+@media(max-width:680px) {
+    .ui-toggle-button { top:auto; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); width:50px; height:50px; }
+}
 body.ui-hidden .page-back-button { display:none !important; }
 body.ui-hidden .panel {
     border-color:transparent !important; background:transparent !important;
@@ -1351,13 +1355,29 @@ body.ui-hidden .map-stage { border-radius:0 !important; }
 
 <script>
 
-function toggleInterface() {
-    const hidden = document.body.classList.toggle("ui-hidden");
+const GLASS_SEA_UI_MODE_KEY = "glassSeaInterfaceHidden";
+
+function applyInterfaceMode(hidden) {
+    document.body.classList.toggle("ui-hidden", Boolean(hidden));
     const button = document.getElementById("ui-toggle-button");
+    if (!button) return;
     button.textContent = hidden ? "☷" : "◉";
-    button.setAttribute("aria-pressed", String(hidden));
+    button.setAttribute("aria-pressed", String(Boolean(hidden)));
     button.setAttribute("aria-label", hidden ? "Показать интерфейс" : "Скрыть интерфейс");
     button.title = hidden ? "Показать интерфейс" : "Скрыть интерфейс";
+}
+
+function toggleInterface() {
+    const hidden = !document.body.classList.contains("ui-hidden");
+    try { localStorage.setItem(GLASS_SEA_UI_MODE_KEY, hidden ? "1" : "0"); } catch (error) {}
+    applyInterfaceMode(hidden);
+}
+
+// Режим просмотра общий для главной страницы и всех разделов сайта.
+try {
+    applyInterfaceMode(localStorage.getItem(GLASS_SEA_UI_MODE_KEY) === "1");
+} catch (error) {
+    applyInterfaceMode(false);
 }
 
 
