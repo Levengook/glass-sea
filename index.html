@@ -497,6 +497,7 @@ body.ui-hidden .footer { opacity:0; }
 .account-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid var(--border-color);border-radius:9px;background:transparent;color:var(--ui-muted);font-size:21px;cursor:pointer}
 .account-tabs{display:flex;gap:7px;margin-bottom:16px}.account-tabs button,.account-submit,.account-secondary{min-height:40px;padding:9px 12px;border:1px solid rgba(var(--accent-rgb),.3);border-radius:9px;background:rgba(var(--accent-rgb),.09);color:var(--ui-text);font:13px var(--font);cursor:pointer}.account-tabs button.active,.account-submit{background:rgba(var(--accent-rgb),.2);border-color:rgba(var(--accent-rgb),.65)}
 .account-field{display:block;margin:11px 0;color:var(--ui-muted);font:12px var(--font)}.account-field input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid rgba(var(--accent-rgb),.25);border-radius:8px;outline:none;background:#071525;color:#fff;font:14px Arial,sans-serif}.account-field input:focus{border-color:var(--accent)}
+.account-password-wrap{display:flex;align-items:stretch;gap:6px;margin-top:6px}.account-password-wrap input{flex:1;min-width:0;margin-top:0}.account-password-hold{width:44px;flex:0 0 44px;border:1px solid rgba(var(--accent-rgb),.3);border-radius:8px;background:rgba(var(--accent-rgb),.09);color:var(--ui-text);font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}.account-password-hold:active{background:rgba(var(--accent-rgb),.25)}
 .account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.account-submit{flex:1}.account-secondary{background:transparent}.account-status{min-height:20px;margin-top:13px;color:var(--ui-muted);font:12px/1.5 var(--font);overflow-wrap:anywhere}.account-status.error{color:#ffaaa8}.account-status.success{color:#a7e8c1}.account-user-email{margin:5px 0 15px;color:var(--ui-text);overflow-wrap:anywhere;font:14px Arial,sans-serif}.account-role{display:inline-block;margin:0 0 12px;padding:5px 9px;border:1px solid rgba(var(--accent-rgb),.3);border-radius:20px;color:var(--accent);font:11px Arial,sans-serif}
 @media(max-width:680px){.account-launcher{top:12px;right:70px;min-height:42px;padding:0 11px;font-size:12px}.account-card{padding:24px 17px 18px}}
 
@@ -570,9 +571,9 @@ body.ui-hidden .footer { opacity:0; }
             <span class="menu-text">Инструменты</span>
         </button>
 
-        <button class="menu-item" onclick="openPlaceholder('Настройки')">
-            <span class="menu-icon">☼</span>
-            <span class="menu-text">Настройки</span>
+        <button class="menu-item" type="button" onclick="document.getElementById('gs-account-launcher').click()">
+            <span class="menu-icon">♙</span>
+            <span class="menu-text">Личный кабинет</span>
         </button>
 
     </nav>
@@ -1037,20 +1038,20 @@ startPortableDiceDrag();
 <div class="account-modal" id="gs-account-modal" hidden>
  <section class="account-card" role="dialog" aria-modal="true" aria-labelledby="gs-account-title">
   <button type="button" class="account-close" id="gs-account-close" aria-label="Закрыть">×</button>
-  <h2 id="gs-account-title">Аккаунт Glass Sea</h2>
+  <h2 id="gs-account-title">Личный кабинет</h2>
   <p class="account-subtitle" id="gs-account-subtitle">Войди или создай аккаунт, чтобы пользоваться персональными возможностями сайта.</p>
   <div id="gs-auth-view">
    <div class="account-tabs"><button type="button" class="active" data-mode="login">Вход</button><button type="button" data-mode="signup">Регистрация</button></div>
    <form id="gs-auth-form">
     <label class="account-field">Электронная почта<input id="gs-auth-email" type="email" autocomplete="email" required maxlength="254"></label>
-    <label class="account-field">Пароль<input id="gs-auth-password" type="password" autocomplete="current-password" required minlength="6"></label>
+    <label class="account-field">Пароль<div class="account-password-wrap"><input id="gs-auth-password" type="password" autocomplete="current-password" required minlength="6"><button class="account-password-hold" id="gs-password-hold" type="button" aria-label="Удерживай, чтобы показать пароль" title="Удерживай, чтобы показать пароль">◉</button></div></label>
     <div class="account-actions"><button class="account-submit" type="submit" id="gs-auth-submit">Войти</button><button class="account-secondary" type="button" id="gs-reset-password">Забыли пароль?</button></div>
    </form>
   </div>
   <div id="gs-user-view" hidden>
    <div class="account-user-email" id="gs-user-email"></div><span class="account-role" id="gs-user-role">Пользователь</span>
    <label class="account-field">Имя на сайте<input id="gs-username" type="text" maxlength="40" autocomplete="nickname"></label>
-   <div class="account-actions"><button class="account-submit" type="button" id="gs-save-profile">Сохранить имя</button><button class="account-secondary" type="button" id="gs-signout">Выйти</button></div>
+   <div class="account-actions"><button class="account-submit" type="button" id="gs-save-profile">Сохранить имя</button><button class="account-secondary" type="button" id="gs-open-settings">Настройки</button><button class="account-secondary" type="button" id="gs-signout">Выйти</button></div>
   </div>
   <div class="account-status" id="gs-account-status" role="status" aria-live="polite"></div>
  </section>
@@ -1067,7 +1068,13 @@ startPortableDiceDrag();
  function open(){modal.hidden=false;message('');}
  function close(){modal.hidden=true;}
  function setMode(next){mode=next;document.querySelectorAll('.account-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('gs-auth-submit').textContent=mode==='login'?'Войти':'Создать аккаунт';$('gs-auth-password').autocomplete=mode==='login'?'current-password':'new-password';$('gs-reset-password').hidden=mode!=='login';$('gs-account-subtitle').textContent=mode==='login'?'Войди в свой аккаунт Glass Sea.':'После регистрации подтверди адрес по ссылке из письма.';message('');}
- async function refresh(){if(!client)return;const {data:{session}}=await client.auth.getSession();currentUser=session?.user||null;if(!currentUser){currentProfile=null;authView.hidden=false;userView.hidden=true;$('gs-account-launcher').textContent='Войти';return;}const {data,error}=await client.from('profiles').select('username,role').eq('user_id',currentUser.id).maybeSingle();currentProfile=data||null;if(error)console.warn('Glass Sea profile:',error.message);authView.hidden=true;userView.hidden=false;$('gs-user-email').textContent=currentUser.email||'Аккаунт';$('gs-username').value=currentProfile?.username||'';$('gs-user-role').textContent=currentProfile?.role==='admin'?'Администратор':'Пользователь';$('gs-account-launcher').textContent=currentProfile?.role==='admin'?'Админ · Аккаунт':'Аккаунт';}
+ async function refresh(){if(!client)return;const {data:{session}}=await client.auth.getSession();currentUser=session?.user||null;if(!currentUser){currentProfile=null;authView.hidden=false;userView.hidden=true;$('gs-account-launcher').textContent='Войти';return;}const {data,error}=await client.from('profiles').select('username,role').eq('user_id',currentUser.id).maybeSingle();currentProfile=data||null;if(error)console.warn('Glass Sea profile:',error.message);authView.hidden=true;userView.hidden=false;$('gs-user-email').textContent=currentUser.email||'Аккаунт';$('gs-username').value=currentProfile?.username||'';$('gs-user-role').textContent=currentProfile?.role==='admin'?'Администратор':'Пользователь';$('gs-account-launcher').textContent=currentProfile?.role==='admin'?'Админ · Кабинет':'Личный кабинет';}
+ const passwordInput=$('gs-auth-password'),holdButton=$('gs-password-hold');
+ function hidePassword(){passwordInput.type='password';}
+ holdButton.addEventListener('pointerdown',e=>{e.preventDefault();passwordInput.type='text';try{holdButton.setPointerCapture(e.pointerId);}catch(_){}});
+ ['pointerup','pointercancel','lostpointercapture','pointerleave','blur'].forEach(ev=>holdButton.addEventListener(ev,hidePassword));
+ holdButton.addEventListener('contextmenu',e=>e.preventDefault());
+ $('gs-open-settings').addEventListener('click',()=>{location.href='placeholder.html?page='+encodeURIComponent('Настройки');});
  $('gs-account-launcher').addEventListener('click',open);$('gs-account-close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
  document.querySelectorAll('.account-tabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
  $('gs-auth-form').addEventListener('submit',async e=>{e.preventDefault();if(!client)return;const email=$('gs-auth-email').value.trim(),password=$('gs-auth-password').value;const submit=$('gs-auth-submit');submit.disabled=true;message(mode==='login'?'Выполняется вход…':'Создаём аккаунт…');try{let result;if(mode==='login')result=await client.auth.signInWithPassword({email,password});else result=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){message('Аккаунт создан. Проверь почту и перейди по ссылке подтверждения, затем вернись сюда для входа.','success');}else{await refresh();message(mode==='signup'?'Аккаунт создан.':'Вход выполнен.','success');}}catch(err){message(err.message||'Не удалось выполнить запрос.','error');}finally{submit.disabled=false;}});
