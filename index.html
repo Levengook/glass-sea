@@ -526,6 +526,19 @@ main,.main { margin-left:0!important; }
  body.ui-hidden .sidebar { transform:translateY(130%); opacity:0; }
 }
 
+
+/* Glass Sea tab: fixed lower-left glass control with readable expanded menu */
+.sidebar { top:auto !important; bottom:22px !important; left:22px !important; right:auto !important; width:60px !important; height:60px !important; min-height:60px !important; padding:5px !important; border:1px solid rgba(190,198,255,.48) !important; border-radius:17px !important; background:linear-gradient(145deg,rgba(18,25,65,.96),rgba(5,10,31,.94)) !important; box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 18px rgba(112,125,255,.22) !important; backdrop-filter:blur(18px) saturate(135%) !important; -webkit-backdrop-filter:blur(18px) saturate(135%) !important; z-index:10020 !important; overflow:hidden !important; }
+.sidebar.open { width:260px !important; height:auto !important; max-height:min(78vh,650px) !important; min-height:0 !important; padding:10px !important; overflow-y:auto !important; }
+.menu-toggle { width:48px !important; height:48px !important; border:1px solid rgba(190,198,255,.3) !important; border-radius:12px !important; background:rgba(95,110,210,.25) !important; color:#f1f2ff !important; }
+.menu-items { display:none !important; flex-direction:column !important; gap:5px !important; margin-top:10px !important; }
+.sidebar.open .menu-items { display:flex !important; }
+.menu-item { width:100% !important; min-height:44px !important; height:auto !important; padding:9px 12px !important; border:1px solid rgba(174,185,255,.17) !important; border-radius:10px !important; background:rgba(105,119,205,.16) !important; color:#f0f2ff !important; font-size:14px !important; }
+.menu-item:hover,.menu-item.active { background:rgba(125,140,235,.34) !important; border-color:rgba(195,202,255,.48) !important; }
+.menu-icon { color:#cbd2ff !important; }
+.menu-text { display:block !important; opacity:1 !important; transform:none !important; color:#f0f2ff !important; }
+@media(max-width:680px){.sidebar,.sidebar.open{top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;left:12px!important;right:auto!important;width:56px!important;height:56px!important;min-height:56px!important;padding:4px!important}.sidebar.open{width:min(260px,calc(100vw - 24px))!important;height:auto!important;max-height:75vh!important}.menu-toggle{width:46px!important;height:46px!important}}
+
 </style>
 </head>
 

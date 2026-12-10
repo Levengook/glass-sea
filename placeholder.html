@@ -1027,6 +1027,78 @@ main,.main { margin-left:0!important; }
  .character-info-column > .character-info-card:nth-child(4) { display:block; }
 }
 
+
+
+/* Лист персонажа получает всю ширину страницы вместо стандартной узкой панели */
+main:has(#character-detail:not([hidden])) { display:block !important; min-height:100vh !important; width:100% !important; padding:22px 18px 76px !important; margin:0 !important; }
+.panel:has(#character-detail:not([hidden])) { width:100% !important; max-width:none !important; padding:48px 0 24px !important; margin:0 !important; border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; backdrop-filter:none !important; animation:none !important; }
+.panel:has(#character-detail:not([hidden])) > .page-title,
+.panel:has(#character-detail:not([hidden])) > .decor-line { display:none !important; }
+/* ФИНАЛЬНАЯ КОМПОНОВКА ЛИСТА: фиксированные области, без наложения текста */
+#character-detail { width:100%; max-width:none; margin:0; }
+.character-back { margin:8px 0 12px 0 !important; }
+.character-profile {
+  width:min(100%, 1536px) !important;
+  max-width:none !important;
+  margin:0 auto 24px !important;
+  aspect-ratio:1536 / 1024 !important;
+  height:auto !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+  background-size:100% 100% !important;
+}
+.character-profile-head { left:31% !important; top:4% !important; width:66% !important; height:15% !important; padding:0 1.2% !important; }
+.character-profile-name { white-space:normal !important; font-size:clamp(23px,2.4vw,38px) !important; line-height:1.12 !important; max-width:100%; overflow-wrap:normal; }
+.character-profile-quote { white-space:normal !important; font-size:clamp(10px,.95vw,14px) !important; }
+.character-profile-layout { inset:0 !important; }
+.character-info-column { position:absolute !important; inset:0 !important; display:block !important; }
+.character-info-card { padding:clamp(9px,.85vw,14px) !important; overflow:auto !important; overflow-wrap:anywhere !important; }
+.character-info-card h3 { font-size:clamp(12px,1vw,16px) !important; line-height:1.2 !important; margin:0 0 7px !important; }
+.character-info-card p,.character-info-card li { font-size:clamp(10px,.82vw,13px) !important; line-height:1.42 !important; overflow-wrap:anywhere !important; }
+.character-info-card ul { padding-left:17px !important; }
+.character-info-column > .character-info-card:nth-child(1) { left:2.5% !important; top:2% !important; width:26% !important; height:16% !important; }
+.character-info-column > .character-info-card:nth-child(2) { left:2.5% !important; top:21% !important; width:26% !important; height:34% !important; }
+.character-info-column > .character-info-card:nth-child(3) { left:2.5% !important; top:57% !important; width:26% !important; height:17% !important; }
+/* Большое правое окно: текст слева, спрайт справа */
+.character-info-column > .character-info-card:nth-child(4) { display:block !important; left:31% !important; top:21% !important; width:66% !important; height:53% !important; padding-right:40% !important; }
+.character-model-stage { left:62% !important; top:22% !important; width:33% !important; height:51% !important; align-items:center !important; justify-content:center !important; overflow:hidden !important; }
+.character-model { width:100% !important; height:100% !important; object-fit:contain !important; object-position:center bottom !important; }
+.character-profile-bottom { inset:0 !important; }
+.character-profile-bottom > .character-info-card:nth-child(1) { left:2.5% !important; top:77% !important; width:27% !important; height:20% !important; }
+.character-profile-bottom > .character-info-card:nth-child(2) { left:31% !important; top:77% !important; width:30% !important; height:20% !important; }
+.character-profile-bottom > .character-info-card:nth-child(3) { left:63% !important; top:77% !important; width:34% !important; height:20% !important; }
+.character-profile-note { display:none !important; }
+
+/* Вкладка навигации: снизу слева, с контрастным стеклянным фоном */
+.sidebar { top:auto !important; bottom:22px !important; left:22px !important; right:auto !important; width:60px !important; height:60px !important; min-height:60px !important; padding:5px !important; border:1px solid rgba(190,198,255,.48) !important; border-radius:17px !important; background:linear-gradient(145deg,rgba(18,25,65,.96),rgba(5,10,31,.94)) !important; box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 18px rgba(112,125,255,.22) !important; backdrop-filter:blur(18px) saturate(135%) !important; -webkit-backdrop-filter:blur(18px) saturate(135%) !important; z-index:10020 !important; overflow:hidden !important; }
+.sidebar.open { width:260px !important; height:auto !important; max-height:min(78vh,650px) !important; min-height:0 !important; padding:10px !important; overflow-y:auto !important; }
+.menu-toggle { width:48px !important; height:48px !important; border:1px solid rgba(190,198,255,.3) !important; border-radius:12px !important; background:rgba(95,110,210,.25) !important; color:#f1f2ff !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important; }
+.menu-items { display:none !important; flex-direction:column !important; gap:5px !important; margin-top:10px !important; }
+.sidebar.open .menu-items { display:flex !important; }
+.menu-item { width:100% !important; min-height:44px !important; height:auto !important; padding:9px 12px !important; border:1px solid rgba(174,185,255,.17) !important; border-radius:10px !important; background:rgba(105,119,205,.16) !important; color:#f0f2ff !important; font-size:14px !important; }
+.menu-item:hover,.menu-item.active { background:rgba(125,140,235,.34) !important; border-color:rgba(195,202,255,.48) !important; }
+.menu-icon { color:#cbd2ff !important; }
+.menu-text { display:block !important; opacity:1 !important; transform:none !important; color:#f0f2ff !important; }
+@media(max-width:760px) {
+ main:has(#character-detail:not([hidden])) { padding:50px 8px 76px !important; }
+ .panel:has(#character-detail:not([hidden])) { padding:12px 0 20px !important; }
+ .character-profile { width:100% !important; margin:0 10px 18px !important; aspect-ratio:auto !important; min-height:0 !important; overflow:hidden !important; padding:0 !important; }
+ .character-profile-head,.character-profile-layout,.character-profile-bottom,.character-profile-note { position:relative !important; inset:auto !important; width:auto !important; height:auto !important; }
+ .character-profile-head { padding:18px 16px 10px !important; }
+ .character-profile-layout { display:flex !important; flex-direction:column !important; gap:10px !important; padding:0 12px !important; }
+ .character-info-column { position:relative !important; inset:auto !important; display:flex !important; flex-direction:column !important; gap:9px !important; }
+ .character-info-card,.character-info-column > .character-info-card:nth-child(n),.character-profile-bottom > .character-info-card:nth-child(n) { position:relative !important; left:auto !important; top:auto !important; width:auto !important; height:auto !important; min-height:0 !important; padding:12px 14px !important; border:1px solid rgba(185,190,255,.3) !important; border-radius:10px !important; background:rgba(8,13,43,.68) !important; }
+ .character-info-column > .character-info-card:nth-child(4) { padding-right:14px !important; }
+ .character-model-stage { position:relative !important; left:auto !important; top:auto !important; width:100% !important; height:min(72vw,420px) !important; order:0; }
+ .character-info-column { order:1; }
+ .character-profile-bottom { position:relative !important; display:flex !important; flex-direction:column !important; gap:9px !important; padding:10px 12px 14px !important; }
+ .character-info-card h3 { font-size:14px !important; }
+ .character-info-card p,.character-info-card li { font-size:13px !important; line-height:1.5 !important; }
+ .sidebar,.sidebar.open { top:auto !important; bottom:calc(14px + env(safe-area-inset-bottom)) !important; left:12px !important; right:auto !important; width:56px !important; height:56px !important; min-height:56px !important; padding:4px !important; }
+ .sidebar.open { width:min(260px,calc(100vw - 24px)) !important; height:auto !important; max-height:75vh !important; }
+ .menu-toggle { width:46px !important; height:46px !important; }
+}
+
 </style>
 </head>
 
