@@ -800,19 +800,12 @@ body.ui-hidden .ui-toggle-button { display:flex !important; opacity:1 !important
 @media(max-width:680px) {
     .ui-toggle-button { top:auto; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); width:50px; height:50px; }
 }
+/* В режиме просмотра скрываем только элементы управления.
+   Заголовки, описания, карточки и сведения о карте остаются видимыми. */
 body.ui-hidden .page-back-button { display:none !important; }
-body.ui-hidden .panel {
-    border-color:transparent !important; background:transparent !important;
-    box-shadow:none !important; backdrop-filter:none !important;
-}
-body.ui-hidden .panel > .decor-line,
-body.ui-hidden .panel > .page-title { display:none !important; }
 body.ui-hidden .map-toolbar,
 body.ui-hidden .map-help,
-body.ui-hidden #city-map-description,
-body.ui-hidden .map-info { display:none !important; }
 body.ui-hidden .portable-dice { display:none !important; }
-body.ui-hidden .map-stage { border-radius:0 !important; }
 
 @media(max-width:680px) {
     body { min-height:100svh; }
