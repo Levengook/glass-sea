@@ -880,6 +880,49 @@ body.ui-hidden .portable-dice { display:none !important; }
 @media(max-width:680px){.account-launcher{bottom:14px;left:12px;width:44px;height:44px}.account-card{padding:24px 17px 18px}}
 
 
+
+/* Персональная запись Междумирья */
+.character-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+.character-entry { display:flex; align-items:center; gap:16px; width:100%; padding:14px; border:1px solid rgba(var(--accent-rgb),.28); border-radius:16px; background:rgba(5,9,24,.62); color:var(--text); text-align:left; cursor:pointer; transition:.22s; }
+.character-entry:hover { transform:translateY(-3px); border-color:var(--accent); box-shadow:0 10px 28px rgba(var(--accent-rgb),.16); }
+.character-entry-mark { width:68px; height:84px; flex:0 0 68px; border-radius:10px; background:linear-gradient(145deg,rgba(74,105,205,.38),rgba(8,13,35,.9)); display:grid; place-items:center; font-size:28px; color:var(--accent); }
+.character-entry strong { display:block; font-size:19px; color:var(--accent); font-weight:500; }
+.character-entry small { display:block; margin-top:5px; color:var(--muted); line-height:1.5; }
+.character-profile { --profile-blue: 70,105,230; position:relative; isolation:isolate; overflow:hidden; min-height:760px; padding:clamp(16px,2.4vw,30px); border:1px solid rgba(var(--profile-blue),.42); border-radius:20px; background:linear-gradient(120deg,rgba(8,13,34,.84),rgba(9,13,31,.91)),url('images/persona.png') center/cover no-repeat; box-shadow:0 18px 55px rgba(0,0,0,.32),inset 0 0 65px rgba(var(--profile-blue),.12); }
+.character-profile::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,rgba(19,31,86,.32),transparent 48%,rgba(9,14,39,.32)),linear-gradient(0deg,rgba(6,10,26,.42),transparent 42%); mix-blend-mode:screen; }
+.character-profile-head { position:relative; z-index:2; margin:0 0 18px; padding:4px 8px 14px; border-bottom:1px solid rgba(164,181,255,.25); }
+.character-profile-kicker { color:#b6c5ff; font-size:11px; letter-spacing:.2em; text-transform:uppercase; opacity:.85; }
+.character-profile-name { margin:5px 0 2px; color:#e4eaff; font-size:clamp(28px,4vw,46px); line-height:1.08; font-weight:400; text-shadow:0 0 24px rgba(100,130,255,.32); }
+.character-profile-quote { margin:8px 0 0; color:#c1cafa; font-family:Georgia,serif; font-style:italic; }
+.character-profile-layout { display:grid; grid-template-columns:minmax(230px,.78fr) minmax(0,1.22fr); gap:clamp(16px,2.5vw,30px); align-items:stretch; }
+.character-model-stage { position:relative; min-height:590px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden; }
+.character-model-stage::after { content:""; position:absolute; left:10%; right:10%; bottom:2%; height:12%; border-radius:50%; background:rgba(61,91,218,.22); filter:blur(24px); }
+.character-model { position:relative; z-index:1; display:block; max-width:100%; width:100%; height:590px; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 10px 28px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(87,112,255,.22)); }
+.character-info-column { display:flex; flex-direction:column; gap:13px; min-width:0; }
+.character-info-card { padding:16px 18px; border:1px solid rgba(167,185,255,.24); border-radius:13px; background:rgba(5,10,28,.69); backdrop-filter:blur(8px); box-shadow:inset 0 0 24px rgba(83,111,225,.055); }
+.character-info-card h3 { margin:0 0 10px; color:#c4d0ff; font-size:15px; font-weight:500; letter-spacing:.04em; }
+.character-info-card p,.character-info-card li { color:#e0e5ff; font-size:14px; line-height:1.65; }
+.character-info-card p { margin:0; }
+.character-info-card ul { margin:0; padding-left:19px; }
+.character-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.character-fact { padding:10px 12px; border-radius:9px; background:rgba(91,117,220,.10); border:1px solid rgba(167,185,255,.13); }
+.character-fact small { display:block; color:#9eaddf; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+.character-fact strong { display:block; margin-top:4px; color:#eef1ff; font-size:14px; font-weight:500; }
+.character-profile-bottom { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; margin-top:14px; }
+.character-back { margin-bottom:15px; }
+.character-profile-note { color:#9eaddf; font-size:11px; text-align:right; margin:14px 2px 0; opacity:.8; }
+@media(max-width:760px) {
+ .character-profile { min-height:0; padding:13px; background-position:center; }
+ .character-profile-layout { grid-template-columns:1fr; }
+ .character-model-stage { min-height:0; height:min(72vh,560px); order:0; }
+ .character-model { height:100%; width:100%; }
+ .character-info-column { order:1; }
+ .character-profile-bottom { grid-template-columns:1fr; }
+ .character-profile-head { margin-bottom:12px; }
+ .character-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:420px) { .character-facts { grid-template-columns:1fr 1fr; } .character-info-card { padding:13px; } .character-model-stage { height:62vh; } }
+
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -937,7 +980,75 @@ body.ui-hidden .portable-dice { display:none !important; }
         </div>
         <div id="characters-category-view" hidden>
             <button class="game-card" type="button" onclick="showCharacters()" style="margin-bottom:18px;max-width:220px">← Все миры</button>
+            <div class="character-list" id="characters-list" hidden>
+                <button class="character-entry" type="button" onclick="showCharacterDetail('michael')">
+                    <span class="character-entry-mark">✧</span>
+                    <span><strong>Михаил Левенгук</strong><small>Изобретатель · Исследователь Стеклянного Моря</small></span>
+                </button>
+            </div>
             <p class="description" id="characters-empty">В этой категории пока нет персонажей.</p>
+            <div id="character-detail" hidden>
+                <button class="game-card character-back" type="button" onclick="goBackOnePage()">← К персонажам Земли</button>
+                <article class="character-profile">
+                    <header class="character-profile-head">
+                        <div class="character-profile-kicker">Запись Междумирья · Стеклянное Море</div>
+                        <h2 class="character-profile-name">Михаил Левенгук</h2>
+                        <p class="character-profile-quote">«Стекло никогда не трескается случайно».</p>
+                    </header>
+                    <div class="character-profile-layout">
+                        <div class="character-model-stage">
+                            <img class="character-model" src="images/michael.png" alt="Михаил Левенгук" onerror="this.style.display='none'">
+                        </div>
+                        <div class="character-info-column">
+                            <section class="character-info-card">
+                                <h3>Сведения</h3>
+                                <div class="character-facts">
+                                    <div class="character-fact"><small>Происхождение</small><strong>Земля</strong></div>
+                                    <div class="character-fact"><small>Род занятий</small><strong>Изобретатель</strong></div>
+                                    <div class="character-fact"><small>Рост</small><strong>Около 180 см</strong></div>
+                                    <div class="character-fact"><small>Статус</small><strong>Путешественник</strong></div>
+                                </div>
+                            </section>
+                            <section class="character-info-card">
+                                <h3>Краткая запись</h3>
+                                <p>Человек из обычного современного мира, механик и изобретатель. После эксперимента с собственной Консолью оказался в Стеклянном Море — пространстве между мирами. С тех пор изучает его устройство и ищет путь сквозь отражения.</p>
+                            </section>
+                            <section class="character-info-card">
+                                <h3>Характер и привычки</h3>
+                                <ul>
+                                    <li>Любознательный, наблюдательный и упрямый в поиске ответов.</li>
+                                    <li>Предпочитает разбираться в устройстве вещей самостоятельно.</li>
+                                    <li>Сохраняет спокойствие и практичный подход даже в незнакомых обстоятельствах.</li>
+                                </ul>
+                            </section>
+                            <section class="character-info-card">
+                                <h3>История</h3>
+                                <p>В Стеклянном Море Михаил встретил Дину, с которой исследовал миры и древний Маяк. После катастрофы Дина исчезла, оставив ему лишь осколки и просьбу найти её. Теперь Михаил продолжает путь, пытаясь восстановить Консоль и понять, куда ведут отражения.</p>
+                            </section>
+                        </div>
+                    </div>
+                    <div class="character-profile-bottom">
+                        <section class="character-info-card">
+                            <h3>Предметы и разработки</h3>
+                            <ul>
+                                <li>Консоль для взаимодействия с переходами между мирами.</li>
+                                <li>Механические и технические инструменты.</li>
+                                <li>Меч для защиты в опасных путешествиях.</li>
+                                <li>Личные чертежи и исследовательские записи.</li>
+                            </ul>
+                        </section>
+                        <section class="character-info-card">
+                            <h3>Важные связи</h3>
+                            <ul>
+                                <li><strong>Дина</strong> — спутница, которую Михаил продолжает искать.</li>
+                                <li><strong>Артур</strong> — друг из родного мира.</li>
+                                <li><strong>Эборен</strong> — загадочный незнакомец, однажды спасший Михаила.</li>
+                            </ul>
+                        </section>
+                    </div>
+                    <div class="character-profile-note">Архивная запись может содержать неполные сведения</div>
+                </article>
+            </div>
         </div>
     </div>
 
@@ -1931,6 +2042,8 @@ function restoreView(view) {
             showCharacters();
         } else if (view.startsWith("characters-category:")) {
             showCharacterCategory(view.split(":").slice(1).join(":"));
+        } else if (view === "character:michael") {
+            showCharacterDetail("michael");
         } else if (view === "world") {
             showWorld("Аэтерн");
         } else if (view === "world-map") {
@@ -2003,7 +2116,27 @@ function showCharacterCategory(category) {
     document.getElementById("characters-category-view").hidden = false;
     document.getElementById("page-title").textContent = category;
     document.title = category + " — Персонажи — Glass Sea";
-    document.getElementById("characters-empty").textContent = "Персонажи категории «" + category + "» появятся здесь позже.";
+    const list = document.getElementById("characters-list");
+    const detail = document.getElementById("character-detail");
+    const empty = document.getElementById("characters-empty");
+    list.hidden = category !== "Земля";
+    detail.hidden = true;
+    empty.hidden = category === "Земля";
+    empty.textContent = "Персонажи категории «" + category + "» появятся здесь позже.";
+}
+
+function showCharacterDetail(characterId) {
+    if (characterId !== "michael") return;
+    enterView("character:michael");
+    hideMainSections();
+    document.getElementById("characters-content").classList.add("visible");
+    document.getElementById("characters-categories").hidden = true;
+    document.getElementById("characters-category-view").hidden = false;
+    document.getElementById("characters-list").hidden = true;
+    document.getElementById("characters-empty").hidden = true;
+    document.getElementById("character-detail").hidden = false;
+    document.getElementById("page-title").textContent = "Михаил Левенгук";
+    document.title = "Михаил Левенгук — Glass Sea";
 }
 
 function showEncyclopedia() {
