@@ -1241,6 +1241,11 @@ button, a, .menu-toggle, .menu-item { -webkit-user-select:none !important; user-
 }
 </style>
 
+<style id="glass-sea-discord-auth-style">
+.account-discord-login{display:block;width:100%;min-height:48px;margin-top:12px;font-size:15px;font-weight:700;letter-spacing:.2px}
+.account-discord-login:hover{filter:brightness(1.16)}
+.account-link-discord{display:block;width:100%;margin:0 0 14px}
+</style>
 </head>
 
 <body>
@@ -3335,15 +3340,12 @@ function openGlassSeaProfile(){
   <h2 id="gs-account-title">Личный кабинет</h2>
   <p class="account-subtitle" id="gs-account-subtitle">Войди или создай аккаунт, чтобы пользоваться персональными возможностями сайта.</p>
   <div id="gs-auth-view">
-   <div class="account-tabs"><button type="button" class="active" data-mode="login">Вход</button><button type="button" data-mode="signup">Регистрация</button></div>
-   <form id="gs-auth-form">
-    <label class="account-field">Электронная почта<input id="gs-auth-email" type="email" autocomplete="email" required maxlength="254"></label>
-    <label class="account-field">Пароль<div class="account-password-wrap"><input id="gs-auth-password" type="password" autocomplete="current-password" required minlength="6"><button class="account-password-hold" id="gs-password-hold" type="button" aria-label="Удерживай, чтобы показать пароль" title="Удерживай, чтобы показать пароль">◉</button></div></label>
-    <div class="account-actions"><button class="account-submit" type="submit" id="gs-auth-submit">Войти</button><button class="account-secondary" type="button" id="gs-reset-password">Забыли пароль?</button></div>
-   </form>
+   <p class="account-subtitle">Вход и создание аккаунта выполняются через Discord. Сайт не попросит у тебя пароль от Discord.</p>
+   <button type="button" class="account-submit account-discord-login" id="gs-discord-login">◉&nbsp; Войти через Discord</button>
   </div>
   <div id="gs-user-view" hidden>
    <div class="account-user-email" id="gs-user-email"></div><span class="account-role" id="gs-user-role">Пользователь</span>
+   <button class="account-secondary account-link-discord" type="button" id="gs-link-discord" hidden>Привязать Discord к этому аккаунту</button>
    <label class="account-field">Имя на сайте<input id="gs-username" type="text" maxlength="40" autocomplete="nickname"></label>
    <div class="account-personal-box"><div class="account-personal-title">Быстрая персонализация</div>
     <label class="account-field">Цветовая тема<select id="gs-profile-theme"><option value="blue">Морская</option><option value="purple">Фиолетовая</option><option value="red">Алая</option><option value="green">Изумрудная</option><option value="gold">Золотая</option><option value="ice">Ледяная</option><option value="rose">Розовая</option><option value="dark">Тёмная</option></select></label>
@@ -3363,24 +3365,20 @@ function openGlassSeaProfile(){
  const SUPABASE_PUBLISHABLE_KEY='sb_publishable_RjqLO6BaU4PM4YTHPG49ig_MnnHXhk6';
  const $=id=>document.getElementById(id);
  const modal=$('gs-account-modal'), status=$('gs-account-status'), authView=$('gs-auth-view'), userView=$('gs-user-view');
- let mode='login', client=null, currentUser=null, currentProfile=null;
+ let client=null, currentUser=null, currentProfile=null;
  function message(text,type=''){status.textContent=text;status.className='account-status'+(type?' '+type:'');}
  function open(){modal.hidden=false;message('');}
  function close(){modal.hidden=true;}
- function setMode(next){mode=next;document.querySelectorAll('.account-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('gs-auth-submit').textContent=mode==='login'?'Войти':'Создать аккаунт';$('gs-auth-password').autocomplete=mode==='login'?'current-password':'new-password';$('gs-reset-password').hidden=mode!=='login';$('gs-account-subtitle').textContent=mode==='login'?'Войди в свой аккаунт Glass Sea.':'После регистрации подтверди адрес по ссылке из письма.';message('');}
- async function refresh(){if(!client)return;const {data:{session}}=await client.auth.getSession();currentUser=session?.user||null;if(currentUser){const cloud=currentUser.user_metadata?.glass_sea_settings;const marker='gs-personal-sync-'+currentUser.id; if(sessionStorage.getItem(marker)!=='1'){if(cloud&&Object.keys(cloud).length){localStorage.setItem('glassSeaSettings',JSON.stringify(cloud));}else{localStorage.removeItem('glassSeaSettings');}sessionStorage.setItem(marker,'1');location.reload();return;}}else{for(const key of Object.keys(sessionStorage)){if(key.startsWith('gs-personal-sync-'))sessionStorage.removeItem(key);}}if(!currentUser){currentProfile=null;authView.hidden=false;userView.hidden=true;$('gs-account-launcher').textContent='♙';$('gs-account-launcher').title='Войти';return;}const {data,error}=await client.from('profiles').select('username,role').eq('user_id',currentUser.id).maybeSingle();currentProfile=data||null;if(error)console.warn('Glass Sea profile:',error.message);authView.hidden=true;userView.hidden=false;$('gs-user-email').textContent=currentUser.email||'Аккаунт';$('gs-username').value=currentProfile?.username||'';$('gs-user-role').textContent=currentProfile?.role==='admin'?'Администратор':'Пользователь';const personal=currentUser.user_metadata?.glass_sea_settings||{};$('gs-profile-theme').value=personal.theme||'blue';$('gs-profile-glow').checked=personal.glow!==false;$('gs-profile-animations').checked=personal.animations!==false;$('gs-account-launcher').textContent='♙';$('gs-account-launcher').title=currentProfile?.role==='admin'?'Администратор · Личный кабинет':'Личный кабинет';}
- const passwordInput=$('gs-auth-password'),holdButton=$('gs-password-hold');
- function hidePassword(){passwordInput.type='password';}
- holdButton.addEventListener('pointerdown',e=>{e.preventDefault();passwordInput.type='text';try{holdButton.setPointerCapture(e.pointerId);}catch(_){}});
- ['pointerup','pointercancel','lostpointercapture','pointerleave','blur'].forEach(ev=>holdButton.addEventListener(ev,hidePassword));
- holdButton.addEventListener('contextmenu',e=>e.preventDefault());
+ function redirectAfterAuth(){return location.origin+location.pathname;}
+ async function startDiscordLogin(){if(!client)return;const button=$('gs-discord-login');button.disabled=true;message('Открываем Discord…');try{const {error}=await client.auth.signInWithOAuth({provider:'discord',options:{redirectTo:redirectAfterAuth()}});if(error)throw error;}catch(err){message(err.message||'Не удалось начать вход через Discord.','error');button.disabled=false;}}
+ async function linkDiscordIdentity(){if(!client||!currentUser)return;const button=$('gs-link-discord');button.disabled=true;message('Подключаем Discord к текущему аккаунту…');try{const {error}=await client.auth.linkIdentity({provider:'discord',options:{redirectTo:redirectAfterAuth()}});if(error)throw error;}catch(err){message(err.message||'Не удалось привязать Discord.','error');button.disabled=false;}}
+ async function refresh(){if(!client)return;const {data:{session}}=await client.auth.getSession();currentUser=session?.user||null;if(currentUser){const cloud=currentUser.user_metadata?.glass_sea_settings;const marker='gs-personal-sync-'+currentUser.id; if(sessionStorage.getItem(marker)!=='1'){if(cloud&&Object.keys(cloud).length){localStorage.setItem('glassSeaSettings',JSON.stringify(cloud));}else{localStorage.removeItem('glassSeaSettings');}sessionStorage.setItem(marker,'1');location.reload();return;}}else{for(const key of Object.keys(sessionStorage)){if(key.startsWith('gs-personal-sync-'))sessionStorage.removeItem(key);}}if(!currentUser){currentProfile=null;authView.hidden=false;userView.hidden=true;$('gs-account-launcher').textContent='♙';$('gs-account-launcher').title='Войти через Discord';return;}const {data,error}=await client.from('profiles').select('username,role').eq('user_id',currentUser.id).maybeSingle();currentProfile=data||null;if(error)console.warn('Glass Sea profile:',error.message);authView.hidden=true;userView.hidden=false;const meta=currentUser.user_metadata||{};const discordIdentity=(currentUser.identities||[]).find(identity=>identity.provider==='discord');const discordName=meta.global_name||meta.full_name||meta.name||meta.user_name||meta.preferred_username||'Discord';$('gs-user-email').textContent=discordIdentity?'Discord · '+discordName:'Старый аккаунт · Discord ещё не привязан';$('gs-link-discord').hidden=!!discordIdentity;$('gs-username').value=currentProfile?.username||'';$('gs-user-role').textContent=currentProfile?.role==='admin'?'Администратор':'Пользователь';const personal=meta.glass_sea_settings||{};$('gs-profile-theme').value=personal.theme||'blue';$('gs-profile-glow').checked=personal.glow!==false;$('gs-profile-animations').checked=personal.animations!==false;$('gs-account-launcher').textContent='♙';$('gs-account-launcher').title=currentProfile?.role==='admin'?'Администратор · Личный кабинет':'Личный кабинет';}
  $('gs-open-settings').addEventListener('click',()=>{location.href='placeholder.html?page='+encodeURIComponent('Настройки');});
  $('gs-save-personal').addEventListener('click',async()=>{const current=getLocalPersonalSettings();current.theme=$('gs-profile-theme').value;current.glow=$('gs-profile-glow').checked;current.animations=$('gs-profile-animations').checked;try{const {error}=await client.auth.updateUser({data:{glass_sea_settings:current}});if(error)throw error;localStorage.setItem('glassSeaSettings',JSON.stringify(current));if(typeof applySettings==='function')applySettings();message('Персонализация сохранена в аккаунте.','success');}catch(err){message(err.message||'Не удалось сохранить персонализацию.','error');}});
  function getLocalPersonalSettings(){try{return JSON.parse(localStorage.getItem('glassSeaSettings')||'{}')}catch(_){return {}}}
  $('gs-account-launcher').addEventListener('click',open);$('gs-account-close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
- document.querySelectorAll('.account-tabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
- $('gs-auth-form').addEventListener('submit',async e=>{e.preventDefault();if(!client)return;const email=$('gs-auth-email').value.trim(),password=$('gs-auth-password').value;const submit=$('gs-auth-submit');submit.disabled=true;message(mode==='login'?'Выполняется вход…':'Создаём аккаунт…');try{let result;if(mode==='login')result=await client.auth.signInWithPassword({email,password});else result=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){message('Аккаунт создан. Проверь почту и перейди по ссылке подтверждения, затем вернись сюда для входа.','success');}else{await refresh();message(mode==='signup'?'Аккаунт создан.':'Вход выполнен.','success');}}catch(err){message(err.message||'Не удалось выполнить запрос.','error');}finally{submit.disabled=false;}});
- $('gs-reset-password').addEventListener('click',async()=>{const email=$('gs-auth-email').value.trim();if(!email){message('Сначала введи адрес электронной почты.','error');return;}try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;message('Если адрес зарегистрирован, письмо для восстановления уже отправлено.','success');}catch(err){message(err.message,'error');}});
+ $('gs-discord-login').addEventListener('click',startDiscordLogin);
+ $('gs-link-discord').addEventListener('click',linkDiscordIdentity);
  $('gs-save-profile').addEventListener('click',async()=>{const username=$('gs-username').value.trim();if(!username){message('Имя не должно быть пустым.','error');return;}try{const {error}=await client.from('profiles').update({username}).eq('user_id',currentUser.id);if(error)throw error;await refresh();message('Имя сохранено.','success');}catch(err){message(err.message||'Не удалось сохранить имя.','error');}});
  $('gs-signout').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){message(error.message,'error');return;}await refresh();message('Ты вышел из аккаунта.','success');});
  function init(){if(!window.supabase?.createClient){message('Не удалось загрузить библиотеку авторизации. Проверь подключение к интернету.','error');return;}client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.glassSeaSavePersonalSettings=async settings=>{if(!currentUser)return;const {error}=await client.auth.updateUser({data:{glass_sea_settings:settings}});if(error)throw error;};client.auth.onAuthStateChange(()=>{setTimeout(refresh,0);});refresh().catch(err=>message(err.message,'error'));}
@@ -4011,73 +4009,57 @@ body.ui-hidden #ui-toggle-button.ui-toggle-button {
 </style>
 
 
-<style id="glass-sea-unified-controls-final">
-/* Единое расположение меню и скрытия интерфейса на всех страницах. */
-#sidebar.sidebar, #sidebar.sidebar.open {
-  position:fixed!important; top:auto!important; left:auto!important; right:22px!important;
-  bottom:92px!important; z-index:10020!important; transform:none!important;
-  width:60px!important; min-width:60px!important; height:60px!important; min-height:60px!important;
-  padding:4px!important; overflow:hidden!important; border-radius:15px!important;
-  transition:width .22s ease,height .22s ease,bottom .22s ease!important;
-}
-#sidebar.sidebar.open {
-  width:260px!important; height:auto!important; min-height:0!important;
-  max-height:min(72vh,650px)!important; padding:10px!important;
-  overflow-x:hidden!important; overflow-y:auto!important;
-}
-#sidebar.sidebar .menu-toggle {display:flex!important; width:48px!important; height:48px!important; margin:0 auto!important;}
-#sidebar.sidebar .menu-items {display:none!important;}
-#sidebar.sidebar.open .menu-items {display:flex!important;}
-#ui-toggle-button.ui-toggle-button {
-  position:fixed!important; top:auto!important; left:auto!important; right:22px!important;
-  bottom:22px!important; z-index:10030!important; width:60px!important; height:60px!important;
-  transform:none!important; transition:none!important;
-}
-body.ui-hidden #ui-toggle-button.ui-toggle-button {display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;}
-body.ui-hidden #sidebar.sidebar {opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
-@media(max-width:680px) {
-  #sidebar.sidebar, #sidebar.sidebar.open {right:12px!important; bottom:calc(80px + env(safe-area-inset-bottom))!important; width:56px!important; min-width:56px!important; height:56px!important; min-height:56px!important; padding:4px!important;}
-  #sidebar.sidebar.open {width:min(260px,calc(100vw - 24px))!important; height:auto!important; max-height:70vh!important; padding:9px!important;}
-  #sidebar.sidebar .menu-toggle {width:46px!important;height:46px!important;}
-  #ui-toggle-button.ui-toggle-button {right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:56px!important;height:56px!important;}
-}
-</style>
 
+<style id="character-profile-layout-reference-correction">
+/* Геометрия по присланному макету:
+   широкая левая колонка, персонаж ближе к центру, текстовая зона справа. */
+@media (min-width:761px) {
+  .character-profile-v4 .character-slot-facts {
+    left:2.5%!important; top:2%!important; width:27%!important; height:18%!important;
+  }
+  .character-profile-v4 .character-slot-summary {
+    left:2.5%!important; top:22%!important; width:27%!important; height:26%!important;
+  }
+  .character-profile-v4 .character-slot-traits {
+    left:2.5%!important; top:50%!important; width:27%!important; height:24%!important;
+  }
+  .character-profile-v4 .character-slot-items {
+    left:2.5%!important; top:77%!important; width:27%!important; height:20%!important;
+  }
+  .character-profile-v4 .character-slot-links {
+    left:31%!important; top:77%!important; width:30%!important; height:20%!important;
+  }
+  .character-profile-v4 .character-slot-archive {
+    left:63%!important; top:77%!important; width:34%!important; height:20%!important;
+  }
 
-<style id="character-text-layout-correction">
-/* Компоновка текста по референсу: имя в верхней рамке, цитата сразу под ним,
-   история занимает центральное свободное поле справа от портрета. */
-@media (min-width:681px) {
-  .character-profile-v4 .character-feature-heading {
-    left:31.5%!important;
-    top:2.4%!important;
-    width:65%!important;
-    height:21%!important;
-    padding:clamp(7px,.8vw,12px) 1.8%!important;
-    background:linear-gradient(90deg,rgba(5,9,30,.05),rgba(5,9,30,.42),rgba(5,9,30,.08))!important;
+  /* Сам портрет смещён к центру листа; правая часть остаётся свободной под текст. */
+  .character-profile-v4 .character-feature-art {
+    left:22%!important; top:8.5%!important; width:76%!important; height:66%!important;
     overflow:visible!important;
+  }
+  .character-profile-v4 .character-feature-image {
+    object-fit:contain!important; object-position:left center!important;
+  }
+
+  /* Имя — в верхней правой рамке; цитата сразу под ним. */
+  .character-profile-v4 .character-feature-heading {
+    left:36%!important; top:-7%!important; width:62%!important; height:29%!important;
+    padding:clamp(5px,.6vw,10px)!important;
   }
   .character-profile-v4 .character-profile-kicker {
     margin:0 0 3px!important;
   }
   .character-profile-v4 .character-profile-name {
     margin:0 0 5px!important;
-    font-size:clamp(22px,2.25vw,35px)!important;
   }
   .character-profile-v4 .character-profile-quote {
-    margin:4px 0 0!important;
-    max-width:100%!important;
-    white-space:normal!important;
+    margin:0!important;
   }
+
+  /* История занимает центральную часть правого поля, а не нижнюю полосу. */
   .character-profile-v4 .character-feature-history {
-    left:32%!important;
-    top:27%!important;
-    width:63.5%!important;
-    height:52%!important;
-    padding:clamp(10px,1vw,16px)!important;
-    background:rgba(5,9,30,.22)!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
+    left:36%!important; top:45%!important; width:62%!important; height:49%!important;
   }
 }
 </style>
