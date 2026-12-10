@@ -1099,6 +1099,49 @@ main:has(#character-detail:not([hidden])) { display:block !important; min-height
  .menu-toggle { width:46px !important; height:46px !important; }
 }
 
+
+/* ФИНАЛЬНАЯ КОРРЕКЦИЯ: увеличенная модель и текст строго внутри рамок */
+@media (min-width:761px) {
+  .character-profile { width:calc(100vw - 112px) !important; max-width:none !important; margin-left:76px !important; margin-right:24px !important; aspect-ratio:3 / 2 !important; height:auto !important; overflow:hidden !important; }
+  .character-info-card {
+    box-sizing:border-box !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    overflow-wrap:anywhere !important;
+    word-break:normal !important;
+    padding:clamp(10px,1vw,17px) !important;
+    background:rgba(10,15,54,.22) !important;
+    scrollbar-width:thin !important;
+  }
+  .character-info-card h3 { font-size:clamp(13px,1.05vw,18px) !important; line-height:1.25 !important; margin:0 0 9px !important; }
+  .character-info-card p,.character-info-card li { font-size:clamp(11px,.86vw,15px) !important; line-height:1.45 !important; overflow-wrap:anywhere !important; }
+  .character-info-card ul { padding-left:18px !important; margin:0 !important; }
+  /* История занимает левую часть большого правого окна; модель — правую. */
+  .character-info-column > .character-info-card:nth-child(4) {
+    display:block !important; left:31% !important; top:21% !important;
+    width:66% !important; height:53% !important;
+    padding-right:42% !important;
+  }
+  .character-model-stage {
+    left:56% !important; top:18% !important; width:41% !important; height:61% !important;
+    align-items:center !important; justify-content:center !important;
+    overflow:visible !important; pointer-events:none !important;
+  }
+  .character-model {
+    display:block !important; width:100% !important; height:100% !important;
+    max-width:none !important; object-fit:contain !important; object-position:center bottom !important;
+    transform:scale(1.32) !important; transform-origin:center bottom !important;
+  }
+  .character-profile-head { z-index:3 !important; }
+}
+@media (max-width:760px) {
+  .character-model-stage { overflow:visible !important; }
+  .character-model { transform:scale(1.08) !important; transform-origin:center bottom !important; }
+  .character-info-card { box-sizing:border-box !important; overflow-wrap:anywhere !important; }
+}
+
 </style>
 </head>
 
