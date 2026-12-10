@@ -1376,6 +1376,14 @@ button, a, .menu-toggle, .menu-item { -webkit-user-select:none !important; user-
                         <h3>Архивная пометка</h3>
                         <p>Запись Междумирья. Некоторые сведения могут быть неполными или изменяться по мере исследования.</p>
                     </section>
+                    <section class="character-info-card character-slot character-slot-goal">
+                        <h3>Текущая цель</h3>
+                        <ul>
+                            <li>Найти Дину.</li>
+                            <li>Восстановить Консоль.</li>
+                            <li>Разгадать природу отражений.</li>
+                        </ul>
+                    </section>
                     <div class="character-slot character-slot-label">Путешественник · Изобретатель</div>
                 </article>
             </div>
@@ -3645,5 +3653,36 @@ body.ui-hidden .ui-toggle-button {display:flex!important;opacity:1!important;vis
 }
 </style>
 
+<style id="glass-sea-character-and-tab-final-fix">
+@media (min-width:761px) {
+  /* Нижний ряд: архивная пометка занимает только одно поле; рядом — цель Михаила. */
+  .character-profile-v4 .character-slot-archive { left:63%!important; width:16%!important; }
+  .character-profile-v4 .character-slot-goal { position:absolute!important; z-index:2!important; left:81%!important; top:77%!important; width:16%!important; height:20%!important; margin:0!important; padding:clamp(7px,.8vw,13px)!important; overflow-x:hidden!important; overflow-y:auto!important; overflow-wrap:anywhere!important; color:#f1f2ff!important; background:rgba(8,14,49,.20)!important; border:0!important; }
+  .character-profile-v4 .character-slot-goal h3 { margin:0 0 6px!important; color:#e7eaff!important; font-size:clamp(10px,.95vw,15px)!important; line-height:1.18!important; }
+  .character-profile-v4 .character-slot-goal p,.character-profile-v4 .character-slot-goal li { margin:0 0 4px!important; color:#f5f5ff!important; font-size:clamp(8px,.72vw,12px)!important; line-height:1.34!important; overflow-wrap:anywhere!important; }
+  .character-profile-v4 .character-slot-goal ul { margin:0!important; padding-left:14px!important; }
+  /* Композиция Михаила немного увеличена и сдвинута к верхнему правому углу. */
+  .character-profile-v4 .character-feature-art { left:28%!important; top:5.5%!important; width:72%!important; height:70%!important; }
+  /* Заголовок читается поверх декоративной линии и не пересекается с ней визуально. */
+  .character-profile-v4 .character-feature-heading { left:52%!important; top:5%!important; width:44%!important; height:25%!important; padding:clamp(6px,.7vw,11px)!important; border-radius:6px!important; background:linear-gradient(90deg,rgba(5,9,30,.12),rgba(5,9,30,.56),rgba(5,9,30,.12))!important; text-decoration:none!important; }
+  .character-profile-v4 .character-profile-kicker { display:block!important; margin:0 0 7px!important; line-height:1.35!important; text-decoration:none!important; }
+  .character-profile-v4 .character-profile-name { margin:0 0 5px!important; line-height:1.08!important; text-decoration:none!important; }
+  .character-profile-v4 .character-profile-quote { line-height:1.35!important; text-decoration:none!important; }
+}
+@media (max-width:760px) {
+  .character-profile-v4 .character-slot-archive { order:7!important; width:100%!important; }
+  .character-profile-v4 .character-slot-goal { order:8!important; position:relative!important; inset:auto!important; width:100%!important; height:auto!important; min-height:0!important; padding:12px!important; border:1px solid rgba(190,200,255,.3)!important; border-radius:9px!important; background:rgba(8,14,49,.76)!important; overflow:visible!important; }
+  .character-profile-v4 .character-feature-art { aspect-ratio:1534 / 1024!important; }
+  .character-profile-v4 .character-feature-heading { left:51%!important; top:5%!important; width:46%!important; height:30%!important; padding:6px!important; background:rgba(5,9,30,.28)!important; border-radius:5px!important; }
+  .character-profile-v4 .character-feature-history { left:51%!important; top:39%!important; width:46%!important; height:48%!important; }
+}
+/* Кнопка скрытия интерфейса всегда находится рядом с вкладкой и отъезжает при её раскрытии. */
+.ui-toggle-button { left:92px!important; right:auto!important; top:auto!important; bottom:22px!important; transition:left .22s ease!important; }
+#sidebar.open ~ .ui-toggle-button { left:294px!important; }
+@media(max-width:680px) {
+  .ui-toggle-button { left:78px!important; bottom:calc(14px + env(safe-area-inset-bottom))!important; width:56px!important; height:56px!important; }
+  #sidebar.open ~ .ui-toggle-button { left:calc(12px + min(260px, 100vw - 24px) + 10px)!important; }
+}
+</style>
 </body>
 </html>

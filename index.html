@@ -1199,5 +1199,13 @@ body.ui-hidden .ui-toggle-button {display:flex!important;opacity:1!important;vis
 }
 </style>
 
+<style id="glass-sea-tab-toggle-open-position">
+.ui-toggle-button { left:92px!important; right:auto!important; top:auto!important; bottom:22px!important; transition:left .22s ease!important; }
+#sidebar.open ~ .ui-toggle-button { left:294px!important; }
+@media(max-width:680px) {
+  .ui-toggle-button { left:78px!important; bottom:calc(14px + env(safe-area-inset-bottom))!important; width:56px!important; height:56px!important; }
+  #sidebar.open ~ .ui-toggle-button { left:calc(12px + min(260px, 100vw - 24px) + 10px)!important; }
+}
+</style>
 </body>
 </html>
