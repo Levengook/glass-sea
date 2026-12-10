@@ -3684,5 +3684,239 @@ body.ui-hidden .ui-toggle-button {display:flex!important;opacity:1!important;vis
   #sidebar.open ~ .ui-toggle-button { left:calc(12px + min(260px, 100vw - 24px) + 10px)!important; }
 }
 </style>
+
+
+<style id="glass-sea-profile-polish-20261210">
+/* Убираем лишние верхние отступы и дублирующие кнопки на странице досье. */
+@media (min-width:761px) {
+  main:has(#character-detail:not([hidden])) {
+    padding-top:4px!important;
+    padding-bottom:36px!important;
+  }
+  .panel:has(#character-detail:not([hidden])) {
+    padding-top:0!important;
+    padding-bottom:12px!important;
+  }
+  #characters-content:has(#character-detail:not([hidden])) > #characters-description {
+    display:none!important;
+  }
+  #characters-category-view:has(#character-detail:not([hidden])) > .game-card:first-child {
+    display:none!important;
+  }
+  #character-detail > .character-back {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:38px!important;
+    margin:0 0 7px!important;
+    padding:7px 13px!important;
+    font-size:13px!important;
+    line-height:1.2!important;
+  }
+
+  /* Сам лист остаётся крупным, но начинается сразу под компактной кнопкой. */
+  .character-profile-v4 {
+    margin-top:0!important;
+    margin-bottom:12px!important;
+  }
+
+  /* Фото: весь прозрачный портретный PNG привязан к левому краю листа,
+     а не сжат в отдельную правую область. */
+  .character-profile-v4 .character-feature-art {
+    left:0!important;
+    top:0!important;
+    width:100%!important;
+    height:100%!important;
+    z-index:1!important;
+    overflow:hidden!important;
+    background:transparent!important;
+    pointer-events:none!important;
+  }
+  .character-profile-v4 .character-feature-image {
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+    object-fit:contain!important;
+    object-position:left bottom!important;
+    transform:none!important;
+    filter:drop-shadow(0 8px 18px rgba(0,0,0,.42))!important;
+  }
+
+  /* Текстовые поля поверх портрета и декора — с одинаковой сеткой. */
+  .character-profile-v4 .character-feature-heading {
+    left:51%!important;
+    top:7%!important;
+    width:45%!important;
+    height:25%!important;
+    padding:clamp(7px,.8vw,12px)!important;
+    overflow:hidden!important;
+    border-radius:7px!important;
+    background:linear-gradient(90deg,rgba(5,9,30,.12),rgba(5,9,30,.68),rgba(5,9,30,.25))!important;
+  }
+  .character-profile-v4 .character-profile-kicker {
+    margin:0 0 6px!important;
+    font-size:clamp(9px,.72vw,11px)!important;
+    line-height:1.35!important;
+    letter-spacing:.11em!important;
+    overflow-wrap:normal!important;
+  }
+  .character-profile-v4 .character-profile-name {
+    margin:0 0 5px!important;
+    font-size:clamp(22px,2.25vw,35px)!important;
+    line-height:1.08!important;
+    overflow-wrap:normal!important;
+  }
+  .character-profile-v4 .character-profile-quote {
+    font-size:clamp(10px,.82vw,13px)!important;
+    line-height:1.4!important;
+    overflow-wrap:normal!important;
+  }
+  .character-profile-v4 .character-feature-history {
+    left:51%!important;
+    top:40%!important;
+    width:45%!important;
+    height:43%!important;
+    padding:clamp(8px,.85vw,13px)!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    border-radius:6px!important;
+    background:rgba(5,9,30,.30)!important;
+  }
+  .character-profile-v4 .character-feature-history h3 {
+    margin:0 0 7px!important;
+    font-size:clamp(13px,1vw,16px)!important;
+    line-height:1.2!important;
+  }
+  .character-profile-v4 .character-feature-history p {
+    font-size:clamp(10px,.82vw,13px)!important;
+    line-height:1.48!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+    hyphens:auto!important;
+  }
+
+  /* Два правых нижних поля не переполняются и остаются читаемыми. */
+  .character-profile-v4 .character-slot-archive,
+  .character-profile-v4 .character-slot-goal {
+    top:77%!important;
+    height:20%!important;
+    padding:clamp(6px,.65vw,10px)!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+  .character-profile-v4 .character-slot-archive { left:63%!important; width:16%!important; }
+  .character-profile-v4 .character-slot-goal { left:81%!important; width:16%!important; }
+  .character-profile-v4 .character-slot-archive h3,
+  .character-profile-v4 .character-slot-goal h3 {
+    font-size:clamp(9px,.78vw,12px)!important;
+    line-height:1.18!important;
+    margin-bottom:5px!important;
+  }
+  .character-profile-v4 .character-slot-archive p,
+  .character-profile-v4 .character-slot-goal li {
+    font-size:clamp(8px,.65vw,10px)!important;
+    line-height:1.3!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  /* Верхние карточки с персонажами и возвратом больше не создают пустые этажи. */
+  #characters-category-view {
+    margin-top:0!important;
+    padding-top:0!important;
+  }
+  #characters-category-view > .game-card:first-child {
+    min-height:0!important;
+    height:38px!important;
+    padding:7px 13px!important;
+    margin:0 0 7px!important;
+  }
+}
+
+/* На странице выбора миров карточки и расстояния тоже компактнее. */
+#characters-content .world-grid {
+  gap:10px!important;
+  margin-top:10px!important;
+}
+#characters-content .world-card {
+  min-height:0!important;
+  padding:13px 15px!important;
+}
+#characters-content .world-symbol {
+  margin-bottom:5px!important;
+  font-size:25px!important;
+}
+#characters-content .world-card small {
+  margin-top:4px!important;
+}
+
+/* Кнопка возврата на уровень категории — компактная, без огромной пустой карточки. */
+#characters-category-view > .game-card:first-child {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto!important;
+  min-height:0!important;
+  height:38px!important;
+  padding:7px 13px!important;
+  margin:0 0 8px!important;
+  font-size:13px!important;
+}
+
+@media (max-width:760px) {
+  main:has(#character-detail:not([hidden])) { padding-top:42px!important; }
+  .panel:has(#character-detail:not([hidden])) { padding-top:4px!important; }
+  #characters-content:has(#character-detail:not([hidden])) > #characters-description,
+  #characters-category-view:has(#character-detail:not([hidden])) > .game-card:first-child {
+    display:none!important;
+  }
+  #character-detail > .character-back {
+    display:inline-flex!important;
+    width:auto!important;
+    min-height:0!important;
+    height:38px!important;
+    margin:0 0 8px 4px!important;
+    padding:7px 12px!important;
+  }
+  .character-profile-v4 .character-feature-art {
+    left:auto!important;
+    top:auto!important;
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:1534 / 1024!important;
+    order:1!important;
+  }
+  .character-profile-v4 .character-feature-image {
+    object-fit:contain!important;
+    object-position:left bottom!important;
+  }
+  .character-profile-v4 .character-feature-heading {
+    left:51%!important;
+    top:5%!important;
+    width:46%!important;
+    height:30%!important;
+    padding:6px!important;
+  }
+  .character-profile-v4 .character-feature-history {
+    left:51%!important;
+    top:39%!important;
+    width:46%!important;
+    height:48%!important;
+    padding:6px!important;
+  }
+  .character-profile-v4 .character-feature-history p {
+    font-size:clamp(9px,2.7vw,13px)!important;
+    line-height:1.4!important;
+  }
+  #characters-content .world-grid { gap:8px!important; margin-top:8px!important; }
+  #characters-content .world-card { padding:12px!important; }
+}
+</style>
+
 </body>
 </html>
