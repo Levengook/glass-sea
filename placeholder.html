@@ -3560,5 +3560,90 @@ body.ui-hidden .ui-toggle-button { display:flex!important; opacity:1!important; 
   .character-profile-v4 .character-slot-archive { order:7!important; }
 }
 </style>
+
+<style id="glass-sea-character-and-controls-final-fix">
+/* Лист персонажа: исходная пропорция фона 1534 × 1024 без вертикального растяжения. */
+@media (min-width:761px) {
+  main:has(#character-detail:not([hidden])) {
+    display:block!important; width:100%!important; min-height:100vh!important;
+    margin:0!important; padding:16px 18px 70px 82px!important;
+  }
+  .panel:has(#character-detail:not([hidden])) {
+    width:100%!important; max-width:none!important; margin:0!important;
+    padding:8px 0 18px!important; border:0!important; background:transparent!important; box-shadow:none!important;
+  }
+  .panel:has(#character-detail:not([hidden]))>.page-title,
+  .panel:has(#character-detail:not([hidden]))>.decor-line {display:none!important;}
+  #character-detail {width:100%!important; max-width:none!important; margin:0!important;}
+  .character-profile-v4 {
+    position:relative!important; display:block!important;
+    width:min(100%,1534px)!important; max-width:1534px!important;
+    aspect-ratio:1534 / 1024!important; height:auto!important; min-height:0!important;
+    margin:0 auto 16px!important; padding:0!important; overflow:hidden!important;
+    box-sizing:border-box!important; background-size:100% 100%!important;
+    background-position:center!important; background-repeat:no-repeat!important;
+  }
+  .character-profile-v4 > * {box-sizing:border-box!important; min-width:0!important; min-height:0!important;}
+  .character-profile-v4 .character-slot {
+    position:absolute!important; z-index:4!important; margin:0!important;
+    overflow-x:hidden!important; overflow-y:auto!important; overflow-wrap:anywhere!important;
+    word-break:normal!important; scrollbar-width:thin;
+    color:#f1f2ff!important; background:rgba(8,14,49,.24)!important;
+    border:0!important; border-radius:0!important; box-shadow:none!important;
+  }
+  .character-profile-v4 .character-slot h3 {margin:0 0 7px!important;font-size:clamp(11px,.9vw,15px)!important;line-height:1.2!important;}
+  .character-profile-v4 .character-slot p,.character-profile-v4 .character-slot li {margin:0 0 5px!important;font-size:clamp(9px,.72vw,12px)!important;line-height:1.4!important;overflow-wrap:anywhere!important;}
+  .character-profile-v4 .character-slot ul {margin:0!important;padding-left:16px!important;}
+  .character-profile-v4 .character-slot-facts {left:2.5%!important;top:2%!important;width:27%!important;height:18%!important;}
+  .character-profile-v4 .character-slot-summary {left:2.5%!important;top:22%!important;width:27%!important;height:26%!important;}
+  .character-profile-v4 .character-slot-traits {left:2.5%!important;top:50%!important;width:27%!important;height:24%!important;}
+  .character-profile-v4 .character-slot-items {left:2.5%!important;top:77%!important;width:27%!important;height:20%!important;}
+  .character-profile-v4 .character-slot-links {left:31%!important;top:77%!important;width:30%!important;height:20%!important;}
+  .character-profile-v4 .character-slot-archive {left:63%!important;top:77%!important;width:34%!important;height:20%!important;}
+  .character-profile-v4 .character-slot-label {left:45%!important;top:1.5%!important;width:48%!important;height:7%!important;z-index:5!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:2px 8px!important;background:transparent!important;border:0!important;color:#dce1ff!important;font-size:clamp(8px,.7vw,11px)!important;letter-spacing:.18em!important;text-align:center!important;}
+  .character-profile-v4 .character-feature-art {position:absolute!important;z-index:2!important;left:30.5%!important;top:8.5%!important;width:67%!important;height:66%!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important;border:0!important;}
+  .character-profile-v4 .character-feature-image {position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:center!important;margin:0!important;pointer-events:none!important;}
+  .character-profile-v4 .character-feature-heading {position:absolute!important;left:52%!important;top:8%!important;width:44%!important;height:22%!important;z-index:5!important;padding:clamp(4px,.55vw,9px)!important;overflow:hidden!important;}
+  .character-profile-v4 .character-profile-kicker {font-size:clamp(7px,.62vw,10px)!important;line-height:1.2!important;}
+  .character-profile-v4 .character-profile-name {font-size:clamp(16px,1.9vw,29px)!important;line-height:1.05!important;overflow-wrap:anywhere!important;}
+  .character-profile-v4 .character-profile-quote {font-size:clamp(8px,.7vw,11px)!important;line-height:1.25!important;overflow-wrap:anywhere!important;}
+  .character-profile-v4 .character-feature-history {position:absolute!important;left:52%!important;top:34%!important;width:44%!important;height:54%!important;z-index:5!important;padding:clamp(5px,.65vw,10px)!important;overflow-x:hidden!important;overflow-y:auto!important;box-sizing:border-box!important;}
+  .character-profile-v4 .character-feature-history h3 {font-size:clamp(11px,.9vw,15px)!important;line-height:1.2!important;}
+  .character-profile-v4 .character-feature-history p {font-size:clamp(9px,.72vw,12px)!important;line-height:1.42!important;overflow-wrap:anywhere!important;}
+}
+/* На телефоне сохраняем все блоки, но складываем их в читаемую колонку. */
+@media(max-width:760px) {
+  main:has(#character-detail:not([hidden])) {padding:48px 8px 84px!important;}
+  .panel:has(#character-detail:not([hidden])) {padding:8px 0!important;}
+  .character-profile-v4 {width:100%!important;max-width:none!important;aspect-ratio:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:10px!important;padding:12px!important;overflow:visible!important;background-size:cover!important;}
+  .character-profile-v4 .character-slot,.character-profile-v4 .character-feature-art,.character-profile-v4 .character-slot-label {position:relative!important;inset:auto!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;min-height:0!important;padding:12px!important;border:1px solid rgba(190,200,255,.3)!important;border-radius:9px!important;background:rgba(8,14,49,.76)!important;overflow:visible!important;}
+  .character-profile-v4 .character-feature-art {order:1!important;aspect-ratio:1534 / 1024!important;padding:0!important;overflow:hidden!important;background:rgba(4,8,28,.65)!important;}
+  .character-profile-v4 .character-feature-heading {left:51%!important;top:7%!important;width:46%!important;height:28%!important;padding:5px!important;}
+  .character-profile-v4 .character-feature-history {left:51%!important;top:39%!important;width:46%!important;height:48%!important;padding:5px!important;overflow:auto!important;background:rgba(5,9,30,.3)!important;}
+  .character-profile-v4 .character-feature-history p {font-size:clamp(9px,2.7vw,13px)!important;line-height:1.35!important;}
+  .character-profile-v4 .character-slot-label {order:0!important;text-align:center!important;}
+  .character-profile-v4 .character-slot-facts {order:2!important;}
+  .character-profile-v4 .character-slot-summary {order:3!important;}
+  .character-profile-v4 .character-slot-traits {order:4!important;}
+  .character-profile-v4 .character-slot-items {order:5!important;}
+  .character-profile-v4 .character-slot-links {order:6!important;}
+  .character-profile-v4 .character-slot-archive {order:7!important;}
+}
+/* Кнопка скрытия интерфейса — справа от вкладки меню внизу слева. */
+.ui-toggle-button {
+  position:fixed!important;top:auto!important;right:auto!important;left:92px!important;bottom:22px!important;
+  z-index:10030!important;width:60px!important;height:60px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid rgba(190,198,255,.48)!important;border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(18,25,65,.96),rgba(5,10,31,.94))!important;
+  color:#edf0ff!important;box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 18px rgba(112,125,255,.22)!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+body.ui-hidden .ui-toggle-button {display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;}
+@media(max-width:680px) {
+  .ui-toggle-button {left:78px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:56px!important;height:56px!important;}
+}
+</style>
+
 </body>
 </html>

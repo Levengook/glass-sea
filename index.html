@@ -1163,5 +1163,41 @@ function openGlassSeaProfile(){
 })();
 </script>
 
+
+<style id="glass-sea-bottom-tab-and-view-toggle">
+/* Одинаковое расположение вкладки и кнопки просмотра на главной и внутренних страницах. */
+.sidebar {
+  position:fixed!important;top:auto!important;bottom:22px!important;left:22px!important;right:auto!important;
+  width:60px!important;height:60px!important;min-height:60px!important;padding:5px!important;
+  border:1px solid rgba(190,198,255,.48)!important;border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(18,25,65,.96),rgba(5,10,31,.94))!important;
+  box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 18px rgba(112,125,255,.22)!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+  z-index:10020!important;overflow:hidden!important;
+}
+.sidebar.open {width:260px!important;height:auto!important;max-height:min(78vh,650px)!important;min-height:0!important;padding:10px!important;overflow-y:auto!important;}
+.menu-toggle {width:48px!important;height:48px!important;margin:0 auto!important;border:1px solid rgba(190,198,255,.3)!important;border-radius:12px!important;background:rgba(95,110,210,.25)!important;color:#f1f2ff!important;}
+.menu-items {display:none!important;flex-direction:column!important;gap:5px!important;margin-top:10px!important;}
+.sidebar.open .menu-items {display:flex!important;}
+.menu-item {width:100%!important;min-height:44px!important;height:auto!important;padding:9px 12px!important;border:1px solid rgba(174,185,255,.17)!important;border-radius:10px!important;background:rgba(105,119,205,.16)!important;color:#f0f2ff!important;}
+.menu-text {display:block!important;opacity:1!important;transform:none!important;color:#f0f2ff!important;}
+.ui-toggle-button {
+  position:fixed!important;top:auto!important;right:auto!important;left:92px!important;bottom:22px!important;
+  z-index:10030!important;width:60px!important;height:60px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid rgba(190,198,255,.48)!important;border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(18,25,65,.96),rgba(5,10,31,.94))!important;
+  color:#edf0ff!important;box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 18px rgba(112,125,255,.22)!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+body.ui-hidden .ui-toggle-button {display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;}
+@media(max-width:680px) {
+  .sidebar,.sidebar.open {top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;left:12px!important;right:auto!important;width:56px!important;height:56px!important;min-height:56px!important;padding:4px!important;}
+  .sidebar.open {width:min(260px,calc(100vw - 24px))!important;height:auto!important;max-height:75vh!important;}
+  .menu-toggle {width:46px!important;height:46px!important;}
+  .ui-toggle-button {left:78px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:56px!important;height:56px!important;}
+}
+</style>
+
 </body>
 </html>
