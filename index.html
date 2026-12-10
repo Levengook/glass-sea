@@ -971,6 +971,12 @@ function toggleMenu() {
 ================================= */
 
 function openPlaceholder(page) {
+    // Главная всегда ведёт на index.html, даже если пользователь уже на главной.
+    if (page === "Главная") {
+        window.location.href = "index.html";
+        return;
+    }
+
     window.location.href =
         "placeholder.html?page=" + encodeURIComponent(page);
 }
