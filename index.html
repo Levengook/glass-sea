@@ -1207,5 +1207,18 @@ body.ui-hidden .ui-toggle-button {display:flex!important;opacity:1!important;vis
   #sidebar.open ~ .ui-toggle-button { left:calc(12px + min(260px, 100vw - 24px) + 10px)!important; }
 }
 </style>
+<style id="glass-sea-right-bottom-controls-final">
+/* Вкладка меню стоит над кнопкой скрытия в правом нижнем углу. */
+#sidebar.sidebar {top:auto!important;bottom:92px!important;left:auto!important;right:22px!important;width:60px!important;height:60px!important;min-height:60px!important;overflow:hidden!important;transform:none!important;}
+#sidebar.sidebar.open {top:auto!important;bottom:92px!important;left:auto!important;right:22px!important;width:260px!important;height:auto!important;max-height:min(72vh,650px)!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;}
+#ui-toggle-button.ui-toggle-button {top:auto!important;bottom:22px!important;left:auto!important;right:22px!important;width:60px!important;height:60px!important;z-index:10030!important;transition:bottom .22s ease,right .22s ease!important;}
+body.ui-hidden #sidebar.sidebar {opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+body.ui-hidden #ui-toggle-button.ui-toggle-button {display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;}
+@media(max-width:680px) {
+#sidebar.sidebar,#sidebar.sidebar.open {top:auto!important;bottom:calc(80px + env(safe-area-inset-bottom))!important;left:auto!important;right:12px!important;width:56px!important;height:56px!important;min-height:56px!important;padding:4px!important;}
+#sidebar.sidebar.open {width:min(260px,calc(100vw - 24px))!important;height:auto!important;max-height:70vh!important;overflow-y:auto!important;}
+#ui-toggle-button.ui-toggle-button {top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;left:auto!important;right:12px!important;width:56px!important;height:56px!important;}
+}
+</style>
 </body>
 </html>
