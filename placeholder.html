@@ -879,6 +879,8 @@ body.ui-hidden .portable-dice { display:none !important; }
 .account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.account-submit{flex:1}.account-secondary{background:transparent}.account-status{min-height:20px;margin-top:13px;color:var(--ui-muted);font:12px/1.5 var(--font);overflow-wrap:anywhere}.account-status.error{color:#ffaaa8}.account-status.success{color:#a7e8c1}.account-user-email{margin:5px 0 15px;color:var(--ui-text);overflow-wrap:anywhere;font:14px Arial,sans-serif}.account-role{display:inline-block;margin:0 0 12px;padding:5px 9px;border:1px solid rgba(var(--accent-rgb),.3);border-radius:20px;color:var(--accent);font:11px Arial,sans-serif}
 @media(max-width:680px){.account-launcher{bottom:14px;left:12px;width:44px;height:44px}.account-card{padding:24px 17px 18px}}
 
+
+[hidden] { display: none !important; }
 </style>
 </head>
 
@@ -911,6 +913,32 @@ body.ui-hidden .portable-dice { display:none !important; }
             <br>
             Здесь ещё многое предстоит открыть.
         </p>
+    </div>
+
+    <!-- РАЗДЕЛ ПЕРСОНАЖЕЙ -->
+    <div class="encyclopedia-content" id="characters-content">
+        <p class="description" id="characters-description">Выбери родной мир персонажей.</p>
+        <div class="world-grid" id="characters-categories">
+            <button class="world-card" type="button" onclick="showCharacterCategory('Земля')">
+                <span class="world-symbol">🌍</span>
+                <strong>Земля</strong>
+                <small>Персонажи с Земли</small>
+            </button>
+            <button class="world-card" type="button" onclick="showCharacterCategory('Аэтерн')">
+                <span class="world-symbol">✧</span>
+                <strong>Аэтерн</strong>
+                <small>Персонажи из Аэтерна</small>
+            </button>
+            <button class="world-card" type="button" onclick="showCharacterCategory('Другое')">
+                <span class="world-symbol">◇</span>
+                <strong>Другое</strong>
+                <small>Персонажи из других миров</small>
+            </button>
+        </div>
+        <div id="characters-category-view" hidden>
+            <button class="game-card" type="button" onclick="showCharacters()" style="margin-bottom:18px;max-width:220px">← Все миры</button>
+            <p class="description" id="characters-empty">В этой категории пока нет персонажей.</p>
+        </div>
     </div>
 
 
@@ -1899,6 +1927,10 @@ function restoreView(view) {
             showMapsWorlds();
         } else if (view === "encyclopedia") {
             showEncyclopedia();
+        } else if (view === "characters") {
+            showCharacters();
+        } else if (view.startsWith("characters-category:")) {
+            showCharacterCategory(view.split(":").slice(1).join(":"));
         } else if (view === "world") {
             showWorld("Аэтерн");
         } else if (view === "world-map") {
@@ -1937,6 +1969,7 @@ function hideMainSections() {
     document.getElementById("tools-content").classList.remove("visible");
     document.getElementById("dice-content").classList.remove("visible");
     document.getElementById("encyclopedia-content").classList.remove("visible");
+    document.getElementById("characters-content").classList.remove("visible");
     document.getElementById("maps-worlds-content").classList.remove("visible");
     document.getElementById("world-content").classList.remove("visible");
     document.getElementById("world-map-content").classList.remove("visible");
@@ -1948,6 +1981,29 @@ function showDice() {
     document.getElementById("dice-content").classList.add("visible");
     document.getElementById("page-title").textContent = "Кубы";
     document.title = "Кубы — Glass Sea";
+}
+
+function showCharacters() {
+    enterView("characters");
+    hideMainSections();
+    const content = document.getElementById("characters-content");
+    content.classList.add("visible");
+    document.getElementById("characters-categories").hidden = false;
+    document.getElementById("characters-category-view").hidden = true;
+    document.getElementById("characters-description").textContent = "Выбери родной мир персонажей.";
+    document.getElementById("page-title").textContent = "Персонажи";
+    document.title = "Персонажи — Glass Sea";
+}
+
+function showCharacterCategory(category) {
+    enterView("characters-category:" + category);
+    hideMainSections();
+    document.getElementById("characters-content").classList.add("visible");
+    document.getElementById("characters-categories").hidden = true;
+    document.getElementById("characters-category-view").hidden = false;
+    document.getElementById("page-title").textContent = category;
+    document.title = category + " — Персонажи — Glass Sea";
+    document.getElementById("characters-empty").textContent = "Персонажи категории «" + category + "» появятся здесь позже.";
 }
 
 function showEncyclopedia() {
@@ -2686,7 +2742,7 @@ const params = new URLSearchParams(window.location.search);
 const page = params.get("page") || "Glass Sea";
 const initialViews = {
     "Настройки":"settings", "Начать игру":"play", "Инструменты":"tools",
-    "Кубы":"dice", "Энциклопедия мира":"encyclopedia", "Аэтерн":"world",
+    "Кубы":"dice", "Энциклопедия мира":"encyclopedia", "Персонажи":"characters", "Аэтерн":"world",
     "Карта":"world-map", "Карта Аэтерна":"world-map"
 };
 activeView = initialViews[page] || "root";
@@ -2708,6 +2764,8 @@ if (page === "Настройки") {
     showDice();
 } else if (page === "Энциклопедия мира") {
     showEncyclopedia();
+} else if (page === "Персонажи") {
+    showCharacters();
 } else if (page === "Аэтерн") {
     showWorld("Аэтерн");
 } else if (page === "Карта" || page === "Карта Аэтерна") {
