@@ -888,43 +888,55 @@ body.ui-hidden .portable-dice { display:none !important; }
 .character-entry-mark { width:68px; height:84px; flex:0 0 68px; border-radius:10px; background:linear-gradient(145deg,rgba(74,105,205,.38),rgba(8,13,35,.9)); display:grid; place-items:center; font-size:28px; color:var(--accent); }
 .character-entry strong { display:block; font-size:19px; color:var(--accent); font-weight:500; }
 .character-entry small { display:block; margin-top:5px; color:var(--muted); line-height:1.5; }
-/* Лист персонажа: единый фон persona.png, информация и модель поверх него */
-.character-profile { --profile-blue: 65,105,245; position:relative; isolation:isolate; overflow:hidden; min-height:760px; padding:clamp(16px,2.4vw,30px); border:1px solid rgba(var(--profile-blue),.52); border-radius:20px; background:url('images/persona.png') center/cover no-repeat; box-shadow:0 18px 55px rgba(0,0,0,.32),inset 0 0 75px rgba(54,91,255,.2); }
-.character-profile::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(115deg,rgba(8,24,105,.72),rgba(22,52,170,.43) 48%,rgba(5,15,68,.62)),linear-gradient(0deg,rgba(4,10,43,.5),rgba(24,43,130,.18)); mix-blend-mode:color; }
-.character-profile::after { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(90deg,rgba(3,8,35,.58),rgba(4,10,40,.12) 65%,rgba(4,9,36,.25)); }
-.character-profile > * { position:relative; z-index:1; }
-.character-profile-head { margin:0 0 18px; padding:4px 8px 14px; border-bottom:1px solid rgba(164,181,255,.3); max-width:100%; }
-.character-profile-kicker { color:#c0ceff; font-size:11px; letter-spacing:.2em; text-transform:uppercase; opacity:.9; }
-.character-profile-name { margin:5px 0 2px; color:#edf1ff; font-size:clamp(28px,4vw,46px); line-height:1.08; font-weight:400; text-shadow:0 0 24px rgba(100,130,255,.42); }
-.character-profile-quote { margin:8px 0 0; color:#d0d9ff; font-family:Georgia,serif; font-style:italic; }
-.character-profile-layout { display:grid; grid-template-columns:minmax(280px,.92fr) minmax(0,1.08fr); gap:clamp(16px,2.5vw,30px); align-items:start; }
-.character-info-column { display:flex; flex-direction:column; gap:13px; min-width:0; grid-column:1; grid-row:1; }
-.character-model-stage { position:relative; grid-column:2; grid-row:1; min-height:620px; height:100%; display:flex; align-items:flex-start; justify-content:center; overflow:visible; }
-.character-model-stage::after { content:""; position:absolute; left:12%; right:12%; top:75%; height:12%; border-radius:50%; background:rgba(61,91,218,.32); filter:blur(28px); }
-.character-model { position:relative; z-index:2; display:block; max-width:100%; width:100%; height:620px; object-fit:contain; object-position:center top; filter:drop-shadow(0 10px 28px rgba(0,0,0,.48)) drop-shadow(0 0 25px rgba(87,112,255,.38)); }
-.character-info-card { padding:16px 18px; border:1px solid rgba(167,185,255,.3); border-radius:13px; background:rgba(4,10,39,.63); backdrop-filter:blur(9px); box-shadow:inset 0 0 24px rgba(83,111,225,.09),0 8px 22px rgba(0,0,0,.12); }
-.character-info-card h3 { margin:0 0 10px; color:#d0daff; font-size:15px; font-weight:500; letter-spacing:.04em; }
-.character-info-card p,.character-info-card li { color:#edf0ff; font-size:14px; line-height:1.65; }
+/* Лист персонажа: горизонтальный архивный шаблон 3:2 */
+.character-profile { --profile-blue: 105,105,255; position:relative; isolation:isolate; overflow:hidden; width:100%; aspect-ratio:3 / 2; min-height:0; padding:0; border:1px solid rgba(var(--profile-blue),.62); border-radius:16px; background-image:url('images/persona.png'); background-repeat:no-repeat; background-position:center center; background-size:100% 100%; box-shadow:0 18px 55px rgba(0,0,0,.32),0 0 34px rgba(83,91,255,.16); }
+/* Синий фильтр расположен над фоном, но под всеми надписями и моделью */
+.character-profile::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:rgba(48,65,190,.48); mix-blend-mode:color; }
+.character-profile::after { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(110deg,rgba(8,13,48,.22),rgba(8,13,48,.02) 46%,rgba(8,13,48,.16)); }
+.character-profile > * { position:absolute; z-index:1; box-sizing:border-box; }
+.character-profile-head { left:45%; top:10%; width:51%; height:12%; margin:0; padding:0 1.5%; border:0; }
+.character-profile-kicker { color:#c8ceff; font-size:clamp(8px,.72vw,11px); letter-spacing:.16em; text-transform:uppercase; text-shadow:0 1px 5px #080d2c; }
+.character-profile-name { margin:4px 0 0; color:#f0f1ff; font-size:clamp(19px,2.4vw,36px); line-height:1.05; font-weight:400; text-shadow:0 0 20px rgba(113,119,255,.7); }
+.character-profile-quote { margin:5px 0 0; color:#d5d9ff; font-size:clamp(9px,.85vw,13px); font-family:Georgia,serif; font-style:italic; }
+.character-profile-layout { inset:0; }
+.character-model-stage { position:absolute; left:19%; top:2%; width:28%; height:77%; display:flex; align-items:flex-start; justify-content:center; overflow:visible; }
+.character-model-stage::after { content:""; position:absolute; left:16%; right:16%; bottom:1%; height:9%; border-radius:50%; background:rgba(79,91,255,.42); filter:blur(24px); }
+.character-model { position:relative; z-index:2; display:block; width:100%; height:100%; max-width:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 10px 24px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(105,105,255,.5)); }
+.character-info-column { position:absolute; inset:0; display:contents; }
+.character-info-card { position:absolute; padding:clamp(6px,.9vw,14px); border:0; border-radius:0; background:rgba(8,13,43,.13); backdrop-filter:none; box-shadow:none; overflow:auto; scrollbar-width:thin; scrollbar-color:rgba(180,190,255,.35) transparent; }
+.character-info-card h3 { margin:0 0 6px; color:#e0e3ff; font-size:clamp(10px,1vw,15px); font-weight:500; letter-spacing:.04em; text-shadow:0 1px 5px #080d2c; }
+.character-info-card p,.character-info-card li { color:#f0f1ff; font-size:clamp(8px,.82vw,12px); line-height:1.45; text-shadow:0 1px 4px rgba(3,6,24,.9); }
 .character-info-card p { margin:0; }
-.character-info-card ul { margin:0; padding-left:19px; }
-.character-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-.character-fact { padding:10px 12px; border-radius:9px; background:rgba(91,117,220,.16); border:1px solid rgba(167,185,255,.2); }
-.character-fact small { display:block; color:#b5c5ff; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
-.character-fact strong { display:block; margin-top:4px; color:#f3f5ff; font-size:14px; font-weight:500; }
-.character-profile-bottom { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; margin-top:14px; }
+.character-info-card ul { margin:0; padding-left:16px; }
+.character-info-column > .character-info-card:nth-child(1) { left:2.5%; top:2%; width:26%; height:16%; }
+.character-info-column > .character-info-card:nth-child(2) { left:2.5%; top:21%; width:26%; height:22%; }
+.character-info-column > .character-info-card:nth-child(3) { left:2.5%; top:46%; width:26%; height:23%; }
+.character-info-column > .character-info-card:nth-child(4) { left:45%; top:24%; width:51%; height:48%; }
+.character-profile-bottom { inset:0; }
+.character-profile-bottom > .character-info-card:nth-child(1) { left:2.5%; top:77%; width:27%; height:20%; }
+.character-profile-bottom > .character-info-card:nth-child(2) { left:31%; top:78%; width:30%; height:19%; }
+.character-profile-bottom > .character-info-card:nth-child(3) { left:63%; top:78%; width:34%; height:19%; }
+.character-profile-note { right:2.5%; bottom:1.5%; width:34%; margin:0; color:#d0d5ff; font-size:clamp(7px,.65vw,10px); text-align:right; text-shadow:0 1px 4px #080d2c; }
+.character-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+.character-fact { padding:4px 6px; border-radius:5px; background:rgba(83,91,190,.2); border:1px solid rgba(185,190,255,.16); }
+.character-fact small { display:block; color:#c4caff; font-size:clamp(7px,.62vw,9px); letter-spacing:.08em; text-transform:uppercase; }
+.character-fact strong { display:block; margin-top:2px; color:#fff; font-size:clamp(8px,.75vw,11px); font-weight:500; }
 .character-back { margin-bottom:15px; }
-.character-profile-note { color:#b7c5ff; font-size:11px; text-align:right; margin:14px 2px 0; opacity:.9; }
 @media(max-width:760px) {
- .character-profile { min-height:0; padding:13px; background-position:center; }
- .character-profile-layout { grid-template-columns:1fr; }
- .character-model-stage { grid-column:1; grid-row:1; min-height:0; height:min(68vh,520px); order:0; }
- .character-model { height:100%; width:100%; object-position:center top; }
- .character-info-column { grid-column:1; grid-row:2; order:1; }
- .character-profile-bottom { grid-template-columns:1fr; }
- .character-profile-head { margin-bottom:12px; }
- .character-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .character-profile { aspect-ratio:auto; min-height:0; padding:0; background-size:100% 100%; overflow:visible; }
+ .character-profile-head,.character-profile-layout,.character-profile-bottom,.character-profile-note { position:relative; inset:auto; width:auto; height:auto; }
+ .character-profile-head { padding:18px 18px 10px; }
+ .character-profile-layout { display:flex; flex-direction:column; gap:10px; padding:0 14px; }
+ .character-model-stage { position:relative; left:auto; top:auto; width:100%; height:min(64vw,390px); order:0; }
+ .character-info-column { position:relative; inset:auto; display:flex; flex-direction:column; gap:9px; order:1; }
+ .character-info-card,.character-info-column > .character-info-card:nth-child(n),.character-profile-bottom > .character-info-card:nth-child(n) { position:relative; left:auto; top:auto; width:auto; height:auto; min-height:0; padding:12px 14px; border:1px solid rgba(185,190,255,.24); border-radius:9px; background:rgba(8,13,43,.58); backdrop-filter:blur(5px); }
+ .character-info-card h3 { font-size:14px; }
+ .character-info-card p,.character-info-card li { font-size:13px; line-height:1.55; }
+ .character-fact small { font-size:9px; }
+ .character-fact strong { font-size:12px; }
+ .character-profile-bottom { position:relative; display:grid; grid-template-columns:1fr; gap:9px; padding:10px 14px 14px; }
+ .character-profile-note { display:block; padding:0 14px 12px; font-size:10px; }
 }
-@media(max-width:420px) { .character-facts { grid-template-columns:1fr 1fr; } .character-info-card { padding:13px; } .character-model-stage { height:58vh; } }
 
 [hidden] { display: none !important; }
 
@@ -1093,6 +1105,10 @@ body.ui-hidden .sidebar { opacity:0; visibility:hidden; pointer-events:none; }
                                 <li><strong>Артур</strong> — друг из родного мира.</li>
                                 <li><strong>Эборен</strong> — загадочный незнакомец, однажды спасший Михаила.</li>
                             </ul>
+                        </section>
+                        <section class="character-info-card">
+                            <h3>Архивная пометка</h3>
+                            <p>Запись Междумирья. Некоторые сведения могут быть неполными или изменяться по мере исследования.</p>
                         </section>
                     </div>
                     <div class="character-profile-note">Архивная запись может содержать неполные сведения</div>
