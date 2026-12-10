@@ -1220,5 +1220,38 @@ body.ui-hidden #ui-toggle-button.ui-toggle-button {display:flex!important;opacit
 #ui-toggle-button.ui-toggle-button {top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;left:auto!important;right:12px!important;width:56px!important;height:56px!important;}
 }
 </style>
+
+<style id="glass-sea-unified-controls-final">
+/* Единое расположение меню и скрытия интерфейса на всех страницах. */
+#sidebar.sidebar, #sidebar.sidebar.open {
+  position:fixed!important; top:auto!important; left:auto!important; right:22px!important;
+  bottom:92px!important; z-index:10020!important; transform:none!important;
+  width:60px!important; min-width:60px!important; height:60px!important; min-height:60px!important;
+  padding:4px!important; overflow:hidden!important; border-radius:15px!important;
+  transition:width .22s ease,height .22s ease,bottom .22s ease!important;
+}
+#sidebar.sidebar.open {
+  width:260px!important; height:auto!important; min-height:0!important;
+  max-height:min(72vh,650px)!important; padding:10px!important;
+  overflow-x:hidden!important; overflow-y:auto!important;
+}
+#sidebar.sidebar .menu-toggle {display:flex!important; width:48px!important; height:48px!important; margin:0 auto!important;}
+#sidebar.sidebar .menu-items {display:none!important;}
+#sidebar.sidebar.open .menu-items {display:flex!important;}
+#ui-toggle-button.ui-toggle-button {
+  position:fixed!important; top:auto!important; left:auto!important; right:22px!important;
+  bottom:22px!important; z-index:10030!important; width:60px!important; height:60px!important;
+  transform:none!important; transition:none!important;
+}
+body.ui-hidden #ui-toggle-button.ui-toggle-button {display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;}
+body.ui-hidden #sidebar.sidebar {opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+@media(max-width:680px) {
+  #sidebar.sidebar, #sidebar.sidebar.open {right:12px!important; bottom:calc(80px + env(safe-area-inset-bottom))!important; width:56px!important; min-width:56px!important; height:56px!important; min-height:56px!important; padding:4px!important;}
+  #sidebar.sidebar.open {width:min(260px,calc(100vw - 24px))!important; height:auto!important; max-height:70vh!important; padding:9px!important;}
+  #sidebar.sidebar .menu-toggle {width:46px!important;height:46px!important;}
+  #ui-toggle-button.ui-toggle-button {right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:56px!important;height:56px!important;}
+}
+</style>
+
 </body>
 </html>

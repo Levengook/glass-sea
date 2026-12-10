@@ -3916,6 +3916,170 @@ body.ui-hidden .ui-toggle-button {display:flex!important;opacity:1!important;vis
   #characters-content .world-grid { gap:8px!important; margin-top:8px!important; }
   #characters-content .world-card { padding:12px!important; }
 }
+
+/* Финальное расположение элементов интерфейса: вкладка справа снизу,
+   кнопка сокрытия непосредственно под ней. */
+#sidebar.sidebar {
+  top:auto!important; bottom:92px!important; left:auto!important; right:22px!important;
+  width:60px!important; height:60px!important; min-height:60px!important;
+  overflow:hidden!important; transform:none!important;
+}
+#sidebar.sidebar.open {
+  top:auto!important; bottom:92px!important; left:auto!important; right:22px!important;
+  width:260px!important; height:auto!important; max-height:min(72vh,650px)!important;
+  min-height:0!important; overflow-y:auto!important; overflow-x:hidden!important;
+}
+#ui-toggle-button.ui-toggle-button {
+  top:auto!important; bottom:22px!important; left:auto!important; right:22px!important;
+  width:60px!important; height:60px!important; z-index:10030!important;
+  transition:bottom .22s ease, right .22s ease!important;
+}
+body.ui-hidden #sidebar.sidebar {
+  opacity:0!important; visibility:hidden!important; pointer-events:none!important;
+}
+body.ui-hidden #ui-toggle-button.ui-toggle-button {
+  opacity:1!important; visibility:visible!important; pointer-events:auto!important;
+}
+@media(max-width:680px) {
+  #sidebar.sidebar, #sidebar.sidebar.open {
+    top:auto!important; bottom:calc(80px + env(safe-area-inset-bottom))!important;
+    left:auto!important; right:12px!important;
+    width:56px!important; height:56px!important; min-height:56px!important;
+    padding:4px!important;
+  }
+  #sidebar.sidebar.open {
+    width:min(260px,calc(100vw - 24px))!important; height:auto!important;
+    max-height:70vh!important; overflow-y:auto!important;
+  }
+  #ui-toggle-button.ui-toggle-button {
+    top:auto!important; bottom:calc(14px + env(safe-area-inset-bottom))!important;
+    left:auto!important; right:12px!important; width:56px!important; height:56px!important;
+  }
+}
+</style>
+
+
+
+<style id="character-portrait-inset-final">
+/* Портрет отодвинут от нижнего левого края композиции:
+   уменьшаем сам PNG внутри рамки, а не растягиваем фон листа. */
+.character-profile-v4 .character-feature-image {
+  inset:auto!important;
+  left:8%!important;
+  bottom:8%!important;
+  right:auto!important;
+  top:auto!important;
+  width:84%!important;
+  height:84%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:left bottom!important;
+  transform:none!important;
+}
+@media(max-width:760px) {
+  .character-profile-v4 .character-feature-image {
+    left:5%!important; bottom:5%!important; width:90%!important; height:90%!important;
+    object-fit:contain!important; object-position:left bottom!important;
+  }
+}
+</style>
+
+
+<style id="glass-sea-ui-toggle-position-conflict-fix">
+/* Убираем старые правила с left, которые конфликтовали с правым нижним расположением. */
+#sidebar.open ~ #ui-toggle-button.ui-toggle-button,
+#sidebar.sidebar.open ~ #ui-toggle-button.ui-toggle-button {
+  left:auto!important;
+  right:22px!important;
+  top:auto!important;
+  bottom:22px!important;
+  transform:none!important;
+}
+@media(max-width:680px) {
+  #sidebar.open ~ #ui-toggle-button.ui-toggle-button,
+  #sidebar.sidebar.open ~ #ui-toggle-button.ui-toggle-button {
+    left:auto!important;
+    right:12px!important;
+    top:auto!important;
+    bottom:calc(14px + env(safe-area-inset-bottom))!important;
+    width:56px!important;
+    height:56px!important;
+    transform:none!important;
+  }
+}
+</style>
+
+
+<style id="glass-sea-unified-controls-final">
+/* Единое расположение меню и скрытия интерфейса на всех страницах. */
+#sidebar.sidebar, #sidebar.sidebar.open {
+  position:fixed!important; top:auto!important; left:auto!important; right:22px!important;
+  bottom:92px!important; z-index:10020!important; transform:none!important;
+  width:60px!important; min-width:60px!important; height:60px!important; min-height:60px!important;
+  padding:4px!important; overflow:hidden!important; border-radius:15px!important;
+  transition:width .22s ease,height .22s ease,bottom .22s ease!important;
+}
+#sidebar.sidebar.open {
+  width:260px!important; height:auto!important; min-height:0!important;
+  max-height:min(72vh,650px)!important; padding:10px!important;
+  overflow-x:hidden!important; overflow-y:auto!important;
+}
+#sidebar.sidebar .menu-toggle {display:flex!important; width:48px!important; height:48px!important; margin:0 auto!important;}
+#sidebar.sidebar .menu-items {display:none!important;}
+#sidebar.sidebar.open .menu-items {display:flex!important;}
+#ui-toggle-button.ui-toggle-button {
+  position:fixed!important; top:auto!important; left:auto!important; right:22px!important;
+  bottom:22px!important; z-index:10030!important; width:60px!important; height:60px!important;
+  transform:none!important; transition:none!important;
+}
+body.ui-hidden #ui-toggle-button.ui-toggle-button {display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;}
+body.ui-hidden #sidebar.sidebar {opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+@media(max-width:680px) {
+  #sidebar.sidebar, #sidebar.sidebar.open {right:12px!important; bottom:calc(80px + env(safe-area-inset-bottom))!important; width:56px!important; min-width:56px!important; height:56px!important; min-height:56px!important; padding:4px!important;}
+  #sidebar.sidebar.open {width:min(260px,calc(100vw - 24px))!important; height:auto!important; max-height:70vh!important; padding:9px!important;}
+  #sidebar.sidebar .menu-toggle {width:46px!important;height:46px!important;}
+  #ui-toggle-button.ui-toggle-button {right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:56px!important;height:56px!important;}
+}
+</style>
+
+
+<style id="character-text-layout-correction">
+/* Компоновка текста по референсу: имя в верхней рамке, цитата сразу под ним,
+   история занимает центральное свободное поле справа от портрета. */
+@media (min-width:681px) {
+  .character-profile-v4 .character-feature-heading {
+    left:31.5%!important;
+    top:2.4%!important;
+    width:65%!important;
+    height:21%!important;
+    padding:clamp(7px,.8vw,12px) 1.8%!important;
+    background:linear-gradient(90deg,rgba(5,9,30,.05),rgba(5,9,30,.42),rgba(5,9,30,.08))!important;
+    overflow:visible!important;
+  }
+  .character-profile-v4 .character-profile-kicker {
+    margin:0 0 3px!important;
+  }
+  .character-profile-v4 .character-profile-name {
+    margin:0 0 5px!important;
+    font-size:clamp(22px,2.25vw,35px)!important;
+  }
+  .character-profile-v4 .character-profile-quote {
+    margin:4px 0 0!important;
+    max-width:100%!important;
+    white-space:normal!important;
+  }
+  .character-profile-v4 .character-feature-history {
+    left:32%!important;
+    top:27%!important;
+    width:63.5%!important;
+    height:52%!important;
+    padding:clamp(10px,1vw,16px)!important;
+    background:rgba(5,9,30,.22)!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+}
 </style>
 
 </body>
