@@ -868,6 +868,7 @@ body.ui-hidden .portable-dice { display:none !important; }
 /* АККАУНТ GLASS SEA */
 .account-launcher{position:fixed;bottom:20px;left:18px;z-index:100001;width:48px;height:48px;padding:0;border:1px solid rgba(var(--accent-rgb),.55);border-radius:50%;background:rgba(3,13,26,.92);color:var(--ui-text);font:20px var(--font);box-shadow:0 5px 22px rgba(0,0,0,.4);backdrop-filter:blur(14px);cursor:pointer}
 .account-launcher:hover{background:rgba(var(--accent-rgb),.16);border-color:var(--accent)}
+.account-launcher{display:none!important;visibility:hidden!important;pointer-events:none!important}
 .account-modal[hidden]{display:none!important}.account-modal{position:fixed;inset:0;z-index:100010;display:grid;place-items:center;padding:16px;background:rgba(0,5,14,.72);backdrop-filter:blur(9px)}
 .account-card{position:relative;width:min(420px,100%);padding:27px 22px 22px;border:1px solid rgba(var(--accent-rgb),.4);border-radius:17px;background:rgba(4,17,32,.97);color:var(--ui-text);box-shadow:0 18px 65px rgba(0,0,0,.55)}
 .account-card h2{margin:0 34px 8px 0;color:var(--accent);font:22px var(--font)}.account-subtitle{margin:0 0 18px;color:var(--ui-muted);font:13px/1.5 var(--font)}
@@ -970,6 +971,62 @@ body.ui-hidden .sidebar { opacity:0; visibility:hidden; pointer-events:none; }
 }
 @media(max-width:380px) { .menu-item { flex-basis:56px; min-width:56px; } .menu-text { font-size:8px; } }
 
+
+/* GLASS SEA: меню в свёрнутом виде — одна кнопка-вкладка */
+.sidebar { position:fixed; top:18px; left:14px; width:58px; height:58px; min-height:58px; padding:4px; border:1px solid var(--border-color); border-radius:15px; background:var(--sidebar-bg); backdrop-filter:blur(var(--blur)); -webkit-backdrop-filter:blur(var(--blur)); z-index:10020; overflow:visible; box-shadow:0 8px 28px rgba(0,0,0,.32); transition:width .25s ease,height .25s ease,background .2s ease; }
+.sidebar.open { width:250px; height:auto; min-height:0; padding:9px; }
+.menu-toggle { display:flex!important; width:48px; height:48px; margin:0 auto; border:0; border-radius:11px; font-size:27px; }
+.menu-title { display:none; }
+.menu-items { display:none; flex-direction:column; gap:5px; margin-top:9px; }
+.sidebar.open .menu-items { display:flex; }
+.menu-item { width:100%; min-height:43px; height:auto; padding:8px 11px; }
+.menu-text { display:block; opacity:1; transform:none; }
+main,.main { margin-left:0!important; }
+@media(max-width:680px) {
+ .sidebar,.sidebar.open { top:auto; bottom:calc(14px + env(safe-area-inset-bottom)); left:12px; right:auto; width:56px; height:56px; min-height:56px; padding:4px; border:1px solid var(--border-color); border-radius:15px; }
+ .sidebar.open { width:min(250px,calc(100vw - 24px)); height:auto; max-height:75vh; overflow-y:auto; }
+ .menu-toggle,.menu-title { display:flex!important; }
+ .menu-toggle { width:46px; height:46px; }
+ .menu-items { display:none; flex-direction:column; overflow:visible; }
+ .sidebar.open .menu-items { display:flex; }
+ .menu-item { flex:0 0 auto; min-width:0; width:100%; height:auto; min-height:43px; flex-direction:row; justify-content:flex-start; gap:12px; font-size:13px; }
+ .menu-icon { min-width:24px; font-size:19px; }
+ .menu-text { display:block; font-size:13px; text-align:left; }
+ main,.main { padding-bottom:30px!important; }
+ body.ui-hidden .sidebar { transform:translateY(130%); opacity:0; }
+}
+
+
+/* ПЕРСОНАЖ: крупный лист почти на весь экран; текст не пересекается */
+#character-detail { width:100%; }
+.character-back { margin:10px 0 12px 76px; }
+.character-profile { width:calc(100vw - 104px); max-width:1536px; margin:0 14px 18px 76px; aspect-ratio:3 / 2; min-height:0; background-size:100% 100%; }
+.character-profile-head { left:31%; top:4%; width:66%; height:14%; padding:0 1%; }
+.character-profile-name { white-space:nowrap; font-size:clamp(20px,2.15vw,34px); }
+.character-profile-quote { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.character-model-stage { left:53%; top:20%; width:43%; height:55%; align-items:center; }
+.character-model { object-position:center center; }
+.character-info-column > .character-info-card:nth-child(1) { left:2.5%; top:2%; width:26%; height:16%; }
+.character-info-column > .character-info-card:nth-child(2) { left:2.5%; top:21%; width:26%; height:22%; }
+.character-info-column > .character-info-card:nth-child(3) { left:2.5%; top:46%; width:26%; height:25%; }
+.character-info-column > .character-info-card:nth-child(4) { left:31%; top:20%; width:66%; height:54%; display:none; }
+.character-profile-bottom > .character-info-card:nth-child(1) { left:2.5%; top:77%; width:27%; height:20%; }
+.character-profile-bottom > .character-info-card:nth-child(2) { left:31%; top:77%; width:30%; height:20%; }
+.character-profile-bottom > .character-info-card:nth-child(3) { left:63%; top:77%; width:34%; height:20%; }
+.character-info-card { padding:clamp(7px,.8vw,12px); overflow:auto; overflow-wrap:anywhere; }
+.character-info-card h3 { font-size:clamp(10px,1vw,14px); line-height:1.2; margin-bottom:5px; }
+.character-info-card p,.character-info-card li { font-size:clamp(8px,.78vw,11px); line-height:1.35; overflow-wrap:anywhere; }
+.character-info-card ul { padding-left:14px; }
+@media(max-width:760px) {
+ .character-back { margin:8px 12px 10px; }
+ .character-profile { width:calc(100% - 20px); margin:0 10px 18px; aspect-ratio:auto; min-height:0; }
+ .character-profile-head { left:auto; top:auto; width:auto; height:auto; white-space:normal; }
+ .character-profile-name { white-space:normal; }
+ .character-profile-quote { white-space:normal; }
+ .character-model-stage { left:auto; top:auto; width:100%; height:min(66vw,390px); }
+ .character-info-column > .character-info-card:nth-child(4) { display:block; }
+}
+
 </style>
 </head>
 
@@ -997,8 +1054,7 @@ body.ui-hidden .sidebar { opacity:0; visibility:hidden; pointer-events:none; }
         <button class="menu-item" type="button" onclick="navigateSection('Энциклопедия мира')"><span class="menu-icon">✧</span><span class="menu-text">Энциклопедия мира</span></button>
         <button class="menu-item" type="button" onclick="navigateSection('Библиотека')"><span class="menu-icon">▤</span><span class="menu-text">Библиотека</span></button>
         <button class="menu-item" type="button" onclick="navigateSection('Инструменты')"><span class="menu-icon">⚙</span><span class="menu-text">Инструменты</span></button>
-        <button class="menu-item" type="button" onclick="document.getElementById('gs-account-launcher')?.click()"><span class="menu-icon">♙</span><span class="menu-text">Личный кабинет</span></button>
-    </nav>
+</nav>
 </aside>
 
 <main>
