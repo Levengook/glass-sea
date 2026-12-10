@@ -1143,6 +1143,25 @@ main:has(#character-detail:not([hidden])) { display:block !important; min-height
 }
 
 </style>
+
+<style id="glass-sea-selection-guard">
+/* По умолчанию интерфейс не выделяется; копируемые фрагменты можно пометить .selectable или .copyable. */
+html, body, body * {
+  -webkit-user-select:none !important;
+  user-select:none !important;
+  -webkit-touch-callout:none;
+}
+input, textarea, select, option,
+[contenteditable="true"], [contenteditable=""],
+.selectable, .copyable, [data-selectable="true"],
+.selectable *, .copyable *, [data-selectable="true"] * {
+  -webkit-user-select:text !important;
+  user-select:text !important;
+  -webkit-touch-callout:default;
+}
+button, a, .menu-toggle, .menu-item { -webkit-user-select:none !important; user-select:none !important; }
+</style>
+
 </head>
 
 <body>
@@ -1169,6 +1188,7 @@ main:has(#character-detail:not([hidden])) { display:block !important; min-height
         <button class="menu-item" type="button" onclick="navigateSection('Энциклопедия мира')"><span class="menu-icon">✧</span><span class="menu-text">Энциклопедия мира</span></button>
         <button class="menu-item" type="button" onclick="navigateSection('Библиотека')"><span class="menu-icon">▤</span><span class="menu-text">Библиотека</span></button>
         <button class="menu-item" type="button" onclick="navigateSection('Инструменты')"><span class="menu-icon">⚙</span><span class="menu-text">Инструменты</span></button>
+        <button class="menu-item menu-profile-item" type="button" onclick="openGlassSeaProfile()"><span class="menu-icon">♙</span><span class="menu-text">Профиль</span></button>
 </nav>
 </aside>
 
@@ -1221,68 +1241,62 @@ main:has(#character-detail:not([hidden])) { display:block !important; min-height
             <p class="description" id="characters-empty">В этой категории пока нет персонажей.</p>
             <div id="character-detail" hidden>
                 <button class="game-card character-back" type="button" onclick="goBackOnePage()">← К персонажам Земли</button>
-                <article class="character-profile">
-                    <header class="character-profile-head">
-                        <div class="character-profile-kicker">Запись Междумирья · Стеклянное Море</div>
-                        <h2 class="character-profile-name">Михаил Левенгук</h2>
-                        <p class="character-profile-quote">«Стекло никогда не трескается случайно».</p>
-                    </header>
-                    <div class="character-profile-layout">
-                        <div class="character-model-stage">
-                            <img class="character-model" src="images/michael.png" alt="Михаил Левенгук" onerror="this.style.display='none'">
+                <article class="character-profile character-profile-v4">
+                    <section class="character-info-card character-slot character-slot-facts">
+                        <h3>Сведения</h3>
+                        <div class="character-facts">
+                            <div class="character-fact"><small>Происхождение</small><strong>Земля</strong></div>
+                            <div class="character-fact"><small>Род занятий</small><strong>Изобретатель</strong></div>
+                            <div class="character-fact"><small>Рост</small><strong>Около 180 см</strong></div>
+                            <div class="character-fact"><small>Статус</small><strong>Путешественник</strong></div>
                         </div>
-                        <div class="character-info-column">
-                            <section class="character-info-card">
-                                <h3>Сведения</h3>
-                                <div class="character-facts">
-                                    <div class="character-fact"><small>Происхождение</small><strong>Земля</strong></div>
-                                    <div class="character-fact"><small>Род занятий</small><strong>Изобретатель</strong></div>
-                                    <div class="character-fact"><small>Рост</small><strong>Около 180 см</strong></div>
-                                    <div class="character-fact"><small>Статус</small><strong>Путешественник</strong></div>
-                                </div>
-                            </section>
-                            <section class="character-info-card">
-                                <h3>Краткая запись</h3>
-                                <p>Человек из обычного современного мира, механик и изобретатель. После эксперимента с собственной Консолью оказался в Стеклянном Море — пространстве между мирами. С тех пор изучает его устройство и ищет путь сквозь отражения.</p>
-                            </section>
-                            <section class="character-info-card">
-                                <h3>Характер и привычки</h3>
-                                <ul>
-                                    <li>Любознательный, наблюдательный и упрямый в поиске ответов.</li>
-                                    <li>Предпочитает разбираться в устройстве вещей самостоятельно.</li>
-                                    <li>Сохраняет спокойствие и практичный подход даже в незнакомых обстоятельствах.</li>
-                                </ul>
-                            </section>
-                            <section class="character-info-card">
-                                <h3>История</h3>
-                                <p>В Стеклянном Море Михаил встретил Дину, с которой исследовал миры и древний Маяк. После катастрофы Дина исчезла, оставив ему лишь осколки и просьбу найти её. Теперь Михаил продолжает путь, пытаясь восстановить Консоль и понять, куда ведут отражения.</p>
-                            </section>
+                    </section>
+                    <section class="character-info-card character-slot character-slot-summary">
+                        <h3>Краткая запись</h3>
+                        <p>Человек из обычного современного мира, механик и изобретатель. После эксперимента с собственной Консолью оказался в Стеклянном Море — пространстве между мирами. С тех пор изучает его устройство и ищет путь сквозь отражения.</p>
+                    </section>
+                    <section class="character-info-card character-slot character-slot-traits">
+                        <h3>Характер и привычки</h3>
+                        <ul>
+                            <li>Любознательный, наблюдательный и упрямый в поиске ответов.</li>
+                            <li>Предпочитает разбираться в устройстве вещей самостоятельно.</li>
+                            <li>Сохраняет спокойствие и практичный подход даже в незнакомых обстоятельствах.</li>
+                        </ul>
+                    </section>
+                    <section class="character-feature-art" aria-label="Портрет Михаила и поля записи">
+                        <img src="images/michael.png" alt="Михаил Левенгук" class="character-feature-image" onerror="this.style.display='none'">
+                        <div class="character-feature-heading">
+                            <div class="character-profile-kicker">Запись Междумирья · Стеклянное Море</div>
+                            <h2 class="character-profile-name">Михаил Левенгук</h2>
+                            <p class="character-profile-quote">«Стекло никогда не трескается случайно».</p>
                         </div>
-                    </div>
-                    <div class="character-profile-bottom">
-                        <section class="character-info-card">
-                            <h3>Предметы и разработки</h3>
-                            <ul>
-                                <li>Консоль для взаимодействия с переходами между мирами.</li>
-                                <li>Механические и технические инструменты.</li>
-                                <li>Меч для защиты в опасных путешествиях.</li>
-                                <li>Личные чертежи и исследовательские записи.</li>
-                            </ul>
+                        <section class="character-feature-history">
+                            <h3>История</h3>
+                            <p>В Стеклянном Море Михаил встретил Дину, с которой исследовал миры и древний Маяк. После катастрофы Дина исчезла, оставив ему лишь осколки и просьбу найти её. Теперь Михаил продолжает путь, пытаясь восстановить Консоль и понять, куда ведут отражения.</p>
                         </section>
-                        <section class="character-info-card">
-                            <h3>Важные связи</h3>
-                            <ul>
-                                <li><strong>Дина</strong> — спутница, которую Михаил продолжает искать.</li>
-                                <li><strong>Артур</strong> — друг из родного мира.</li>
-                                <li><strong>Эборен</strong> — загадочный незнакомец, однажды спасший Михаила.</li>
-                            </ul>
-                        </section>
-                        <section class="character-info-card">
-                            <h3>Архивная пометка</h3>
-                            <p>Запись Междумирья. Некоторые сведения могут быть неполными или изменяться по мере исследования.</p>
-                        </section>
-                    </div>
-                    <div class="character-profile-note">Архивная запись может содержать неполные сведения</div>
+                    </section>
+                    <section class="character-info-card character-slot character-slot-items">
+                        <h3>Предметы и разработки</h3>
+                        <ul>
+                            <li>Консоль для взаимодействия с переходами между мирами.</li>
+                            <li>Механические и технические инструменты.</li>
+                            <li>Меч для защиты в опасных путешествиях.</li>
+                            <li>Личные чертежи и исследовательские записи.</li>
+                        </ul>
+                    </section>
+                    <section class="character-info-card character-slot character-slot-links">
+                        <h3>Важные связи</h3>
+                        <ul>
+                            <li><strong>Дина</strong> — спутница, которую Михаил продолжает искать.</li>
+                            <li><strong>Артур</strong> — друг из родного мира.</li>
+                            <li><strong>Эборен</strong> — загадочный незнакомец, однажды спасший Михаила.</li>
+                        </ul>
+                    </section>
+                    <section class="character-info-card character-slot character-slot-archive">
+                        <h3>Архивная пометка</h3>
+                        <p>Запись Междумирья. Некоторые сведения могут быть неполными или изменяться по мере исследования.</p>
+                    </section>
+                    <div class="character-slot character-slot-label">Путешественник · Изобретатель</div>
                 </article>
             </div>
         </div>
@@ -3183,6 +3197,13 @@ try {
 </script>
 
 
+<script>
+function openGlassSeaProfile(){
+  const launcher=document.getElementById('gs-account-launcher');
+  if(launcher) launcher.click();
+}
+</script>
+
 <!-- Supabase Auth: публичный ключ предназначен для браузерного клиента -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <button type="button" class="account-launcher" id="gs-account-launcher" aria-label="Личный кабинет" title="Личный кабинет">♙</button>
@@ -3245,5 +3266,186 @@ try {
 })();
 </script>
 
+
+<style id="character-profile-layout-v4">
+/* V4: 8 областей базового persona + 2 текстовых поля внутри композиции michael.png */
+.character-profile-v4 {
+  position:relative!important; display:grid!important; isolation:isolate!important;
+  width:min(calc(100vw - 110px),1536px)!important; max-width:1536px!important;
+  aspect-ratio:3/2!important; height:auto!important; min-height:0!important;
+  margin:0 auto 20px!important; padding:0!important; overflow:hidden!important;
+  box-sizing:border-box!important; background-image:url('images/persona.png')!important;
+  background-size:100% 100%!important; background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+.character-profile-v4::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:rgba(48,65,190,.34); mix-blend-mode:color; }
+.character-profile-v4 > * { box-sizing:border-box!important; min-width:0!important; min-height:0!important; }
+.character-profile-v4 .character-slot {
+  position:absolute!important; z-index:2!important; margin:0!important;
+  padding:clamp(7px,.8vw,13px)!important; overflow-x:hidden!important; overflow-y:auto!important;
+  overflow-wrap:anywhere!important; word-break:normal!important;
+  color:#f1f2ff!important; background:rgba(8,14,49,.20)!important;
+  border:0!important; border-radius:0!important; box-shadow:none!important;
+  scrollbar-width:thin; scrollbar-color:rgba(190,200,255,.55) transparent;
+}
+.character-profile-v4 .character-slot h3,
+.character-profile-v4 .character-feature-history h3 {
+  margin:0 0 6px!important; color:#e7eaff!important;
+  font-size:clamp(10px,.95vw,15px)!important; line-height:1.18!important;
+  font-weight:500!important; overflow-wrap:anywhere!important;
+}
+.character-profile-v4 .character-slot p,
+.character-profile-v4 .character-slot li,
+.character-profile-v4 .character-feature-history p {
+  margin:0 0 4px!important; color:#f5f5ff!important;
+  font-size:clamp(8px,.72vw,12px)!important; line-height:1.34!important;
+  overflow-wrap:anywhere!important; word-break:normal!important; hyphens:auto;
+}
+.character-profile-v4 .character-slot ul { margin:0!important; padding-left:15px!important; }
+.character-profile-v4 .character-slot-facts { left:2.5%!important; top:2%!important; width:27%!important; height:18%!important; }
+.character-profile-v4 .character-slot-summary { left:2.5%!important; top:22%!important; width:27%!important; height:26%!important; }
+.character-profile-v4 .character-slot-traits { left:2.5%!important; top:50%!important; width:27%!important; height:24%!important; }
+.character-profile-v4 .character-slot-items { left:2.5%!important; top:77%!important; width:27%!important; height:20%!important; }
+.character-profile-v4 .character-slot-links { left:31%!important; top:77%!important; width:30%!important; height:20%!important; }
+.character-profile-v4 .character-slot-archive { left:63%!important; top:77%!important; width:34%!important; height:20%!important; }
+/* Седьмая и восьмая зоны фона: тонкая верхняя рамка и большое окно; в верхней — короткая метка. */
+.character-profile-v4 .character-slot-label { left:45%!important; top:1.5%!important; width:48%!important; height:7%!important; z-index:3!important; display:flex!important; align-items:center!important; justify-content:center!important; padding:2px 8px!important; background:transparent!important; border:0!important; color:#dce1ff!important; font-size:clamp(8px,.7vw,11px)!important; letter-spacing:.18em!important; text-transform:uppercase; text-align:center; }
+/* Большая рамка справа: цельная картинка michael.png, персонаж находится в её левой части. */
+.character-profile-v4 .character-feature-art {
+  position:absolute!important; z-index:1!important; left:30.5%!important; top:8.5%!important;
+  width:67%!important; height:66%!important; margin:0!important; padding:0!important;
+  overflow:hidden!important; background:transparent!important; border:0!important;
+}
+.character-profile-v4 .character-feature-image {
+  position:absolute!important; inset:0!important; display:block!important;
+  width:100%!important; height:100%!important; max-width:none!important;
+  object-fit:fill!important; object-position:center!important; margin:0!important;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.24)); pointer-events:none!important;
+}
+/* Два поля, нарисованные в самом michael.png: верхнее — название записи, нижнее — история. */
+.character-profile-v4 .character-feature-heading {
+  position:absolute!important; left:52%!important; top:8%!important; width:44%!important; height:22%!important;
+  z-index:3!important; padding:clamp(4px,.55vw,9px)!important; overflow:hidden!important;
+  color:#f0f2ff!important; text-shadow:0 1px 5px rgba(3,6,25,.95);
+}
+.character-profile-v4 .character-profile-kicker { margin:0 0 4px!important; color:#dce1ff!important; font-size:clamp(7px,.62vw,10px)!important; letter-spacing:.12em!important; line-height:1.2!important; }
+.character-profile-v4 .character-profile-name { margin:0 0 4px!important; color:#fff!important; font-size:clamp(16px,1.9vw,29px)!important; line-height:1.05!important; white-space:normal!important; overflow-wrap:anywhere!important; }
+.character-profile-v4 .character-profile-quote { margin:0!important; color:#e2e5ff!important; font-size:clamp(8px,.7vw,11px)!important; line-height:1.25!important; white-space:normal!important; overflow-wrap:anywhere!important; }
+.character-profile-v4 .character-feature-history {
+  position:absolute!important; left:52%!important; top:34%!important; width:44%!important; height:54%!important;
+  z-index:3!important; padding:clamp(5px,.65vw,10px)!important; overflow:auto!important;
+  color:#f4f5ff!important; background:rgba(5,9,30,.18)!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.85); scrollbar-width:thin;
+}
+.character-profile-v4 .character-feature-history p { font-size:clamp(8px,.72vw,12px)!important; line-height:1.4!important; }
+.character-profile-v4 .character-facts { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:4px!important; }
+.character-profile-v4 .character-fact { min-width:0!important; padding:4px 5px!important; border:1px solid rgba(195,202,255,.2)!important; border-radius:5px!important; background:rgba(20,30,85,.28)!important; }
+.character-profile-v4 .character-fact small { display:block!important; font-size:clamp(6px,.55vw,9px)!important; color:#cbd2ff!important; text-transform:uppercase; letter-spacing:.06em; }
+.character-profile-v4 .character-fact strong { display:block!important; margin-top:2px!important; color:#fff!important; font-size:clamp(8px,.68vw,11px)!important; font-weight:500!important; overflow-wrap:anywhere!important; }
+@media(max-width:760px) {
+  main:has(#character-detail:not([hidden])) { padding:48px 8px 84px!important; }
+  .panel:has(#character-detail:not([hidden])) { padding:8px 0!important; }
+  .character-profile-v4 { width:100%!important; max-width:none!important; aspect-ratio:auto!important; min-height:0!important; display:flex!important; flex-direction:column!important; gap:10px!important; padding:12px!important; overflow:visible!important; background-size:cover!important; }
+  .character-profile-v4 .character-slot,
+  .character-profile-v4 .character-feature-art,
+  .character-profile-v4 .character-slot-label { position:relative!important; inset:auto!important; width:100%!important; height:auto!important; min-height:0!important; display:block!important; padding:12px!important; border:1px solid rgba(190,200,255,.3)!important; border-radius:9px!important; background:rgba(8,14,49,.72)!important; overflow:visible!important; }
+  .character-profile-v4 .character-slot h3,.character-profile-v4 .character-feature-history h3 { font-size:14px!important; }
+  .character-profile-v4 .character-slot p,.character-profile-v4 .character-slot li,.character-profile-v4 .character-feature-history p { font-size:13px!important; line-height:1.5!important; }
+  .character-profile-v4 .character-slot-label { order:0!important; text-align:center; }
+  .character-profile-v4 .character-feature-art { order:1!important; height:auto!important; aspect-ratio:3/2!important; padding:0!important; overflow:hidden!important; background:rgba(4,8,28,.6)!important; }
+  .character-profile-v4 .character-feature-heading { left:51%!important; top:7%!important; width:46%!important; height:28%!important; padding:5px!important; }
+  .character-profile-v4 .character-profile-kicker { font-size:7px!important; }
+  .character-profile-v4 .character-profile-name { font-size:clamp(14px,4vw,22px)!important; }
+  .character-profile-v4 .character-profile-quote { font-size:8px!important; }
+  .character-profile-v4 .character-feature-history { left:51%!important; top:39%!important; width:46%!important; height:48%!important; padding:5px!important; overflow:auto!important; background:rgba(5,9,30,.3)!important; }
+  .character-profile-v4 .character-feature-history h3 { font-size:10px!important; }
+  .character-profile-v4 .character-feature-history p { font-size:8px!important; line-height:1.25!important; }
+  .character-profile-v4 .character-slot-facts { order:2!important; }
+  .character-profile-v4 .character-slot-summary { order:3!important; }
+  .character-profile-v4 .character-slot-traits { order:4!important; }
+  .character-profile-v4 .character-slot-items { order:5!important; }
+  .character-profile-v4 .character-slot-links { order:6!important; }
+  .character-profile-v4 .character-slot-archive { order:7!important; }
+}
+</style>
 </body>
 </html>
+
+<style id="character-layout-stable-v3">
+/* Единая финальная геометрия листа: все блоки привязаны к рамкам persona.png */
+@media (min-width: 761px) {
+  main:has(#character-detail:not([hidden])) { display:block!important; width:100%!important; min-height:100vh!important; margin:0!important; padding:16px 18px 72px 88px!important; }
+  .panel:has(#character-detail:not([hidden])) { width:100%!important; max-width:none!important; margin:0!important; padding:8px 0 20px!important; border:0!important; background:transparent!important; box-shadow:none!important; }
+  .panel:has(#character-detail:not([hidden])) > .page-title,
+  .panel:has(#character-detail:not([hidden])) > .decor-line { display:none!important; }
+  #character-detail { width:100%!important; max-width:none!important; margin:0!important; }
+  .character-back { margin:0 0 12px!important; }
+  .character-profile {
+    position:relative!important; display:block!important;
+    width:min(100%, 1536px)!important; max-width:none!important;
+    margin:0 auto 16px!important; aspect-ratio:3/2!important;
+    height:auto!important; min-height:0!important; padding:0!important;
+    overflow:hidden!important; box-sizing:border-box!important;
+    background-size:100% 100%!important; background-position:center!important;
+  }
+  .character-profile-head { left:31%!important; top:4%!important; width:66%!important; height:15%!important; padding:0 1.2%!important; overflow:hidden!important; }
+  .character-profile-name { max-width:100%!important; margin:4px 0!important; white-space:normal!important; overflow-wrap:break-word!important; font-size:clamp(22px,2.2vw,36px)!important; line-height:1.08!important; }
+  .character-profile-quote { max-width:100%!important; white-space:normal!important; overflow-wrap:anywhere!important; font-size:clamp(10px,.85vw,13px)!important; }
+  .character-profile-layout { position:absolute!important; inset:0!important; display:block!important; padding:0!important; }
+  .character-model-stage {
+    position:absolute!important; left:62%!important; top:22%!important;
+    width:33%!important; height:51%!important; margin:0!important;
+    display:flex!important; align-items:center!important; justify-content:center!important;
+    overflow:hidden!important; pointer-events:none!important;
+  }
+  .character-model {
+    position:relative!important; display:block!important;
+    width:100%!important; height:100%!important; max-width:100%!important;
+    object-fit:contain!important; object-position:center bottom!important;
+    transform:none!important; filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))!important;
+  }
+  .character-info-column { position:absolute!important; inset:0!important; display:block!important; }
+  .character-info-card {
+    position:absolute!important; box-sizing:border-box!important;
+    min-width:0!important; min-height:0!important;
+    padding:clamp(8px,.75vw,12px)!important;
+    overflow-x:hidden!important; overflow-y:auto!important;
+    overflow-wrap:anywhere!important; word-break:normal!important;
+    background:rgba(9,15,54,.24)!important;
+    scrollbar-width:thin!important; scrollbar-color:rgba(190,200,255,.55) transparent!important;
+  }
+  .character-info-card h3 { margin:0 0 6px!important; font-size:clamp(11px,.9vw,15px)!important; line-height:1.2!important; }
+  .character-info-card p,.character-info-card li { margin-top:0!important; font-size:clamp(9px,.72vw,12px)!important; line-height:1.35!important; overflow-wrap:anywhere!important; }
+  .character-info-card ul { margin:0!important; padding-left:15px!important; }
+  .character-info-column > .character-info-card:nth-child(1) { left:2.5%!important; top:2%!important; width:26%!important; height:16%!important; }
+  .character-info-column > .character-info-card:nth-child(2) { left:2.5%!important; top:21%!important; width:26%!important; height:34%!important; }
+  .character-info-column > .character-info-card:nth-child(3) { left:2.5%!important; top:57%!important; width:26%!important; height:17%!important; }
+  /* История занимает левую половину главного окна; справа остаётся отдельное место под модель. */
+  .character-info-column > .character-info-card:nth-child(4) {
+    display:block!important; left:31%!important; top:21%!important;
+    width:66%!important; height:53%!important;
+    padding-right:47%!important;
+  }
+  .character-profile-bottom { position:absolute!important; inset:0!important; display:block!important; }
+  .character-profile-bottom > .character-info-card:nth-child(1) { left:2.5%!important; top:77%!important; width:27%!important; height:20%!important; }
+  .character-profile-bottom > .character-info-card:nth-child(2) { left:31%!important; top:77%!important; width:30%!important; height:20%!important; }
+  .character-profile-bottom > .character-info-card:nth-child(3) { left:63%!important; top:77%!important; width:34%!important; height:20%!important; }
+  .character-profile-note { display:none!important; }
+}
+@media (max-width:760px) {
+  main:has(#character-detail:not([hidden])) { padding:50px 8px 82px!important; }
+  .panel:has(#character-detail:not([hidden])) { padding:10px 0!important; }
+  .character-profile { width:100%!important; max-width:none!important; margin:0!important; aspect-ratio:auto!important; height:auto!important; overflow:hidden!important; }
+  .character-profile-head,.character-profile-layout,.character-profile-bottom,.character-profile-note { position:relative!important; inset:auto!important; width:auto!important; height:auto!important; }
+  .character-profile-head { padding:16px!important; }
+  .character-profile-layout { display:flex!important; flex-direction:column!important; gap:10px!important; padding:0 12px!important; }
+  .character-model-stage { position:relative!important; left:auto!important; top:auto!important; width:100%!important; height:min(72vw,420px)!important; order:0!important; overflow:hidden!important; }
+  .character-model { transform:none!important; }
+  .character-info-column { position:relative!important; inset:auto!important; display:flex!important; flex-direction:column!important; gap:9px!important; order:1!important; }
+  .character-info-card,.character-info-column > .character-info-card:nth-child(n),.character-profile-bottom > .character-info-card:nth-child(n) { position:relative!important; left:auto!important; top:auto!important; width:auto!important; height:auto!important; max-height:none!important; min-height:0!important; padding:12px 14px!important; border:1px solid rgba(185,195,255,.3)!important; border-radius:10px!important; background:rgba(8,13,43,.76)!important; overflow:visible!important; }
+  .character-info-column > .character-info-card:nth-child(4) { padding-right:14px!important; }
+  .character-profile-bottom { position:relative!important; display:flex!important; flex-direction:column!important; gap:9px!important; padding:10px 12px 14px!important; }
+  .character-info-card h3 { font-size:14px!important; }
+  .character-info-card p,.character-info-card li { font-size:13px!important; line-height:1.5!important; }
+}
+</style>

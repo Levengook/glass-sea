@@ -540,6 +540,25 @@ main,.main { margin-left:0!important; }
 @media(max-width:680px){.sidebar,.sidebar.open{top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;left:12px!important;right:auto!important;width:56px!important;height:56px!important;min-height:56px!important;padding:4px!important}.sidebar.open{width:min(260px,calc(100vw - 24px))!important;height:auto!important;max-height:75vh!important}.menu-toggle{width:46px!important;height:46px!important}}
 
 </style>
+
+<style id="glass-sea-selection-guard">
+/* По умолчанию интерфейс не выделяется; копируемые фрагменты можно пометить .selectable или .copyable. */
+html, body, body * {
+  -webkit-user-select:none !important;
+  user-select:none !important;
+  -webkit-touch-callout:none;
+}
+input, textarea, select, option,
+[contenteditable="true"], [contenteditable=""],
+.selectable, .copyable, [data-selectable="true"],
+.selectable *, .copyable *, [data-selectable="true"] * {
+  -webkit-user-select:text !important;
+  user-select:text !important;
+  -webkit-touch-callout:default;
+}
+button, a, .menu-toggle, .menu-item { -webkit-user-select:none !important; user-select:none !important; }
+</style>
+
 </head>
 
 <body>
@@ -607,6 +626,11 @@ main,.main { margin-left:0!important; }
         <button class="menu-item" onclick="openPlaceholder('Инструменты')">
             <span class="menu-icon">⚙</span>
             <span class="menu-text">Инструменты</span>
+        </button>
+
+        <button class="menu-item menu-profile-item" type="button" onclick="openGlassSeaProfile()">
+            <span class="menu-icon">♙</span>
+            <span class="menu-text">Профиль</span>
         </button>
 </nav>
 </aside>
@@ -1063,6 +1087,13 @@ startPortableDiceDrag();
 
 </script>
 
+
+<script>
+function openGlassSeaProfile(){
+  const launcher=document.getElementById('gs-account-launcher');
+  if(launcher) launcher.click();
+}
+</script>
 
 <!-- Supabase Auth: публичный ключ предназначен для браузерного клиента -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
