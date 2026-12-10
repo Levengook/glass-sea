@@ -1120,8 +1120,7 @@ function openGlassSeaProfile(){
   </div>
   <div id="gs-user-view" hidden>
    <div class="account-user-email" id="gs-user-email"></div><span class="account-role" id="gs-user-role">Пользователь</span>
-   <button class="account-secondary account-link-discord" type="button" id="gs-link-discord" hidden>Привязать Discord к этому аккаунту</button>
-   <label class="account-field">Имя на сайте<input id="gs-username" type="text" maxlength="40" autocomplete="nickname"></label>
+<label class="account-field">Имя на сайте<input id="gs-username" type="text" maxlength="40" autocomplete="nickname"></label>
    <div class="account-personal-box"><div class="account-personal-title">Быстрая персонализация</div>
     <label class="account-field">Цветовая тема<select id="gs-profile-theme"><option value="blue">Морская</option><option value="purple">Фиолетовая</option><option value="red">Алая</option><option value="green">Изумрудная</option><option value="gold">Золотая</option><option value="ice">Ледяная</option><option value="rose">Розовая</option><option value="dark">Тёмная</option></select></label>
     <label class="account-check"><input id="gs-profile-glow" type="checkbox"> Световые эффекты</label>
@@ -1140,23 +1139,75 @@ function openGlassSeaProfile(){
  const SUPABASE_PUBLISHABLE_KEY='sb_publishable_RjqLO6BaU4PM4YTHPG49ig_MnnHXhk6';
  const $=id=>document.getElementById(id);
  const modal=$('gs-account-modal'), status=$('gs-account-status'), authView=$('gs-auth-view'), userView=$('gs-user-view');
- let client=null, currentUser=null, currentProfile=null;
+ let client=null, currentUser=null, currentProfile=null, refreshPromise=null;
  function message(text,type=''){status.textContent=text;status.className='account-status'+(type?' '+type:'');}
- function open(){modal.hidden=false;message('');}
+ function open(){modal.hidden=false;message('Проверяем аккаунт…');refresh().catch(err=>message(err.message||'Не удалось загрузить аккаунт.','error'));}
  function close(){modal.hidden=true;}
  function redirectAfterAuth(){return location.origin+location.pathname;}
- async function startDiscordLogin(){if(!client)return;const button=$('gs-discord-login');button.disabled=true;message('Открываем Discord…');try{const {error}=await client.auth.signInWithOAuth({provider:'discord',options:{redirectTo:redirectAfterAuth(),scopes:'identify'}});if(error)throw error;}catch(err){message(err.message||'Не удалось начать вход через Discord.','error');button.disabled=false;}}
- async function linkDiscordIdentity(){if(!client||!currentUser)return;const button=$('gs-link-discord');button.disabled=true;message('Подключаем Discord к текущему аккаунту…');try{const {error}=await client.auth.linkIdentity({provider:'discord',options:{redirectTo:redirectAfterAuth(),scopes:'identify'}});if(error)throw error;}catch(err){message(err.message||'Не удалось привязать Discord.','error');button.disabled=false;}}
- async function refresh(){if(!client)return;const {data:{session}}=await client.auth.getSession();currentUser=session?.user||null;if(currentUser){const cloud=currentUser.user_metadata?.glass_sea_settings;const marker='gs-personal-sync-'+currentUser.id; if(sessionStorage.getItem(marker)!=='1'){if(cloud&&Object.keys(cloud).length){localStorage.setItem('glassSeaSettings',JSON.stringify(cloud));}else{localStorage.removeItem('glassSeaSettings');}sessionStorage.setItem(marker,'1');location.reload();return;}}else{for(const key of Object.keys(sessionStorage)){if(key.startsWith('gs-personal-sync-'))sessionStorage.removeItem(key);}}if(!currentUser){currentProfile=null;authView.hidden=false;userView.hidden=true;$('gs-account-launcher').textContent='♙';$('gs-account-launcher').title='Войти через Discord';return;}const {data,error}=await client.from('profiles').select('username,role').eq('user_id',currentUser.id).maybeSingle();currentProfile=data||null;if(error)console.warn('Glass Sea profile:',error.message);authView.hidden=true;userView.hidden=false;const meta=currentUser.user_metadata||{};const discordIdentity=(currentUser.identities||[]).find(identity=>identity.provider==='discord');const discordName=meta.global_name||meta.full_name||meta.name||meta.user_name||meta.preferred_username||'Discord';$('gs-user-email').textContent=discordIdentity?'Discord · '+discordName:'Старый аккаунт · Discord ещё не привязан';$('gs-link-discord').hidden=!!discordIdentity;$('gs-username').value=currentProfile?.username||'';$('gs-user-role').textContent=currentProfile?.role==='admin'?'Администратор':'Пользователь';const personal=meta.glass_sea_settings||{};$('gs-profile-theme').value=personal.theme||'blue';$('gs-profile-glow').checked=personal.glow!==false;$('gs-profile-animations').checked=personal.animations!==false;$('gs-account-launcher').textContent='♙';$('gs-account-launcher').title=currentProfile?.role==='admin'?'Администратор · Личный кабинет':'Личный кабинет';}
+ async function startDiscordLogin(){
+  if(!client)return;
+  const button=$('gs-discord-login');button.disabled=true;message('Открываем Discord…');
+  try{const {error}=await client.auth.signInWithOAuth({provider:'discord',options:{redirectTo:redirectAfterAuth(),scopes:'identify'}});if(error)throw error;}
+  catch(err){message(err.message||'Не удалось начать вход через Discord.','error');button.disabled=false;}
+ }
+ async function refresh(){
+  if(!client)return;
+  if(refreshPromise)return refreshPromise;
+  refreshPromise=(async()=>{
+   const {data,error:sessionError}=await client.auth.getSession();
+   if(sessionError)throw sessionError;
+   const session=data?.session||null;
+   currentUser=session?.user||null;
+   if(!currentUser){
+    currentProfile=null;authView.hidden=false;userView.hidden=true;
+    $('gs-discord-login').disabled=false;
+    $('gs-account-launcher').textContent='♙';$('gs-account-launcher').title='Войти через Discord';
+    return;
+   }
+   const cloud=currentUser.user_metadata?.glass_sea_settings;
+   const marker='gs-personal-sync-'+currentUser.id;
+   if(sessionStorage.getItem(marker)!=='1'){
+    if(cloud&&Object.keys(cloud).length)localStorage.setItem('glassSeaSettings',JSON.stringify(cloud));
+    else localStorage.removeItem('glassSeaSettings');
+    sessionStorage.setItem(marker,'1');
+    if(typeof applySettings==='function')applySettings();
+   }
+   const {data:profile,error:profileError}=await client.from('profiles').select('username,role').eq('user_id',currentUser.id).maybeSingle();
+   if(profileError)console.warn('Glass Sea profile:',profileError.message);
+   currentProfile=profile||null;
+   authView.hidden=true;userView.hidden=false;
+   const meta=currentUser.user_metadata||{};
+   const discordName=meta.global_name||meta.full_name||meta.name||meta.user_name||meta.preferred_username||'Discord';
+   $('gs-user-email').textContent='Discord · '+discordName;
+   $('gs-username').value=currentProfile?.username||'';
+   $('gs-user-role').textContent=currentProfile?.role==='admin'?'Администратор':'Пользователь';
+   const personal=meta.glass_sea_settings||{};
+   $('gs-profile-theme').value=personal.theme||'blue';
+   $('gs-profile-glow').checked=personal.glow!==false;
+   $('gs-profile-animations').checked=personal.animations!==false;
+   $('gs-account-launcher').textContent='♙';
+   $('gs-account-launcher').title=currentProfile?.role==='admin'?'Администратор · Личный кабинет':'Личный кабинет';
+  })();
+  try{return await refreshPromise;}finally{refreshPromise=null;}
+ }
  $('gs-open-settings').addEventListener('click',()=>{location.href='placeholder.html?page='+encodeURIComponent('Настройки');});
  $('gs-save-personal').addEventListener('click',async()=>{const current=getLocalPersonalSettings();current.theme=$('gs-profile-theme').value;current.glow=$('gs-profile-glow').checked;current.animations=$('gs-profile-animations').checked;try{const {error}=await client.auth.updateUser({data:{glass_sea_settings:current}});if(error)throw error;localStorage.setItem('glassSeaSettings',JSON.stringify(current));if(typeof applySettings==='function')applySettings();message('Персонализация сохранена в аккаунте.','success');}catch(err){message(err.message||'Не удалось сохранить персонализацию.','error');}});
  function getLocalPersonalSettings(){try{return JSON.parse(localStorage.getItem('glassSeaSettings')||'{}')}catch(_){return {}}}
  $('gs-account-launcher').addEventListener('click',open);$('gs-account-close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
  $('gs-discord-login').addEventListener('click',startDiscordLogin);
- $('gs-link-discord').addEventListener('click',linkDiscordIdentity);
  $('gs-save-profile').addEventListener('click',async()=>{const username=$('gs-username').value.trim();if(!username){message('Имя не должно быть пустым.','error');return;}try{const {error}=await client.from('profiles').update({username}).eq('user_id',currentUser.id);if(error)throw error;await refresh();message('Имя сохранено.','success');}catch(err){message(err.message||'Не удалось сохранить имя.','error');}});
- $('gs-signout').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){message(error.message,'error');return;}await refresh();message('Ты вышел из аккаунта.','success');});
- function init(){if(!window.supabase?.createClient){message('Не удалось загрузить библиотеку авторизации. Проверь подключение к интернету.','error');return;}client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.glassSeaSavePersonalSettings=async settings=>{if(!currentUser)return;const {error}=await client.auth.updateUser({data:{glass_sea_settings:settings}});if(error)throw error;};client.auth.onAuthStateChange(()=>{setTimeout(refresh,0);});refresh().catch(err=>message(err.message,'error'));}
+ $('gs-signout').addEventListener('click',async()=>{
+  const button=$('gs-signout');button.disabled=true;message('Выходим из аккаунта…');
+  try{
+   const {error}=await client.auth.signOut({scope:'local'});
+   if(error)throw error;
+   currentUser=null;currentProfile=null;
+   await refresh();
+   message('Ты вышел из аккаунта.','success');
+  }catch(err){message(err.message||'Не удалось выйти из аккаунта.','error');}
+  finally{button.disabled=false;}
+ });
+ function init(){if(!window.supabase?.createClient){message('Не удалось загрузить библиотеку авторизации. Проверь подключение к интернету.','error');return;}client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.glassSeaSavePersonalSettings=async settings=>{if(!currentUser)return;const {error}=await client.auth.updateUser({data:{glass_sea_settings:settings}});if(error)throw error;};client.auth.onAuthStateChange(()=>{setTimeout(()=>refresh().catch(err=>message(err.message||'Ошибка обновления аккаунта.','error')),0);});refresh().catch(err=>message(err.message||'Не удалось загрузить аккаунт.','error'));}
  init();
 })();
 </script>
