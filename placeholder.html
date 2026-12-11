@@ -865,22 +865,6 @@ body.ui-hidden .portable-dice { display:none !important; }
 }
 
 
-/* АККАУНТ GLASS SEA */
-.account-launcher{position:fixed;bottom:20px;left:18px;z-index:100001;width:48px;height:48px;padding:0;border:1px solid rgba(var(--accent-rgb),.55);border-radius:50%;background:rgba(3,13,26,.92);color:var(--ui-text);font:20px var(--font);box-shadow:0 5px 22px rgba(0,0,0,.4);backdrop-filter:blur(14px);cursor:pointer}
-.account-launcher:hover{background:rgba(var(--accent-rgb),.16);border-color:var(--accent)}
-.account-launcher{display:none!important;visibility:hidden!important;pointer-events:none!important}
-.account-modal[hidden]{display:none!important}.account-modal{position:fixed;inset:0;z-index:100010;display:grid;place-items:center;padding:16px;background:rgba(0,5,14,.72);backdrop-filter:blur(9px)}
-.account-card{position:relative;width:min(420px,100%);padding:27px 22px 22px;border:1px solid rgba(var(--accent-rgb),.4);border-radius:17px;background:rgba(4,17,32,.97);color:var(--ui-text);box-shadow:0 18px 65px rgba(0,0,0,.55)}
-.account-card h2{margin:0 34px 8px 0;color:var(--accent);font:22px var(--font)}.account-subtitle{margin:0 0 18px;color:var(--ui-muted);font:13px/1.5 var(--font)}
-.account-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid var(--border-color);border-radius:9px;background:transparent;color:var(--ui-muted);font-size:21px;cursor:pointer}
-.account-tabs{display:flex;gap:7px;margin-bottom:16px}.account-tabs button,.account-submit,.account-secondary{min-height:40px;padding:9px 12px;border:1px solid rgba(var(--accent-rgb),.3);border-radius:9px;background:rgba(var(--accent-rgb),.09);color:var(--ui-text);font:13px var(--font);cursor:pointer}.account-tabs button.active,.account-submit{background:rgba(var(--accent-rgb),.2);border-color:rgba(var(--accent-rgb),.65)}
-.account-field{display:block;margin:11px 0;color:var(--ui-muted);font:12px var(--font)}.account-field input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid rgba(var(--accent-rgb),.25);border-radius:8px;outline:none;background:#071525;color:#fff;font:14px Arial,sans-serif}.account-field input:focus{border-color:var(--accent)}
-.account-password-wrap{display:flex;align-items:stretch;gap:6px;margin-top:6px}.account-password-wrap input{flex:1;min-width:0;margin-top:0}.account-password-hold{width:44px;flex:0 0 44px;border:1px solid rgba(var(--accent-rgb),.3);border-radius:8px;background:rgba(var(--accent-rgb),.09);color:var(--ui-text);font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}.account-password-hold:active{background:rgba(var(--accent-rgb),.25)}
-.account-personal-box{margin-top:16px;padding:13px;border:1px solid var(--border-color);border-radius:12px;background:rgba(var(--accent-rgb),.055)}.account-personal-title{color:var(--accent);font-size:13px;margin-bottom:8px}.account-personal-box select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--border-color);border-radius:8px;background:#071525;color:var(--ui-text);font:13px var(--font)}.account-check{display:flex;align-items:center;gap:9px;margin:9px 0;color:var(--ui-muted);font-size:12px}.account-check input{accent-color:var(--accent)}
-.account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.account-submit{flex:1}.account-secondary{background:transparent}.account-status{min-height:20px;margin-top:13px;color:var(--ui-muted);font:12px/1.5 var(--font);overflow-wrap:anywhere}.account-status.error{color:#ffaaa8}.account-status.success{color:#a7e8c1}.account-user-email{margin:5px 0 15px;color:var(--ui-text);overflow-wrap:anywhere;font:14px Arial,sans-serif}.account-role{display:inline-block;margin:0 0 12px;padding:5px 9px;border:1px solid rgba(var(--accent-rgb),.3);border-radius:20px;color:var(--accent);font:11px Arial,sans-serif}
-@media(max-width:680px){.account-launcher{bottom:14px;left:12px;width:44px;height:44px}.account-card{padding:24px 17px 18px}}
-
-
 
 /* Персональная запись Междумирья */
 .character-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
@@ -1241,11 +1225,6 @@ button, a, .menu-toggle, .menu-item { -webkit-user-select:none !important; user-
 }
 </style>
 
-<style id="glass-sea-discord-auth-style">
-.account-discord-login{display:block;width:100%;min-height:48px;margin-top:12px;font-size:15px;font-weight:700;letter-spacing:.2px}
-.account-discord-login:hover{filter:brightness(1.16)}
-.account-link-discord{display:block;width:100%;margin:0 0 14px}
-</style>
 </head>
 
 <body>
@@ -1272,7 +1251,7 @@ button, a, .menu-toggle, .menu-item { -webkit-user-select:none !important; user-
         <button class="menu-item" type="button" onclick="navigateSection('Справочник')"><span class="menu-icon">✧</span><span class="menu-text">Справочник</span></button>
         <button class="menu-item" type="button" onclick="navigateSection('Библиотека')"><span class="menu-icon">▤</span><span class="menu-text">Библиотека</span></button>
         <button class="menu-item" type="button" onclick="navigateSection('Инструменты')"><span class="menu-icon">⚙</span><span class="menu-text">Инструменты</span></button>
-        <button class="menu-item menu-profile-item" type="button" onclick="openGlassSeaProfile()"><span class="menu-icon">♙</span><span class="menu-text">Профиль</span></button>
+        <button class="menu-item menu-profile-item" type="button" onclick="navigateSection('Аккаунты')"><span class="menu-icon">♙</span><span class="menu-text">Аккаунты</span></button>
 </nav>
 </aside>
 <button type="button" class="ui-toggle-button" id="ui-toggle-button" onclick="toggleInterface()" aria-label="Скрыть интерфейс" aria-pressed="false" title="Скрыть интерфейс">◉</button>
@@ -2008,10 +1987,6 @@ function saveSettings() {
         "glassSeaSettings",
         JSON.stringify(settings)
     );
-    if (typeof window.glassSeaSavePersonalSettings === "function") {
-        window.glassSeaSavePersonalSettings(settings).catch(error => console.warn("Personal settings sync:", error.message));
-    }
-
     const status = document.getElementById("save-status");
 
     if (status) {
@@ -3279,6 +3254,12 @@ if (page === "Настройки") {
 } else if (page === "Инструменты") {
     hideMainSections();
     document.getElementById("tools-content").classList.add("visible");
+} else if (page === "Аккаунты") {
+    hideMainSections();
+    const accountsPlaceholder = document.getElementById("placeholder-content");
+    accountsPlaceholder.style.display = "block";
+    accountsPlaceholder.querySelector(".description").innerHTML =
+        "Аккаунты появятся позже.<br>Или батон.";
 } else if (page === "Кубы") {
     showDice();
 } else if (page === "Справочник") {
@@ -3321,120 +3302,6 @@ try {
     }
 } catch (_) {}
 
-</script>
-
-
-<script>
-function openGlassSeaProfile(){
-  const launcher=document.getElementById('gs-account-launcher');
-  if(launcher) launcher.click();
-}
-</script>
-
-<!-- Supabase Auth: публичный ключ предназначен для браузерного клиента -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<button type="button" class="account-launcher" id="gs-account-launcher" aria-label="Личный кабинет" title="Личный кабинет">♙</button>
-<div class="account-modal" id="gs-account-modal" hidden>
- <section class="account-card" role="dialog" aria-modal="true" aria-labelledby="gs-account-title">
-  <button type="button" class="account-close" id="gs-account-close" aria-label="Закрыть">×</button>
-  <h2 id="gs-account-title">Личный кабинет</h2>
-  <p class="account-subtitle" id="gs-account-subtitle">Войди или создай аккаунт, чтобы пользоваться персональными возможностями сайта.</p>
-  <div id="gs-auth-view">
-   <p class="account-subtitle">Вход и создание аккаунта выполняются через Discord. Сайт не попросит у тебя пароль от Discord.</p>
-   <button type="button" class="account-submit account-discord-login" id="gs-discord-login">◉&nbsp; Войти через Discord</button>
-  </div>
-  <div id="gs-user-view" hidden>
-   <div class="account-user-email" id="gs-user-email"></div><span class="account-role" id="gs-user-role">Пользователь</span>
-<label class="account-field">Имя на сайте<input id="gs-username" type="text" maxlength="40" autocomplete="nickname"></label>
-   <div class="account-personal-box"><div class="account-personal-title">Быстрая персонализация</div>
-    <label class="account-field">Цветовая тема<select id="gs-profile-theme"><option value="blue">Морская</option><option value="purple">Фиолетовая</option><option value="red">Алая</option><option value="green">Изумрудная</option><option value="gold">Золотая</option><option value="ice">Ледяная</option><option value="rose">Розовая</option><option value="dark">Тёмная</option></select></label>
-    <label class="account-check"><input id="gs-profile-glow" type="checkbox"> Световые эффекты</label>
-    <label class="account-check"><input id="gs-profile-animations" type="checkbox"> Анимации интерфейса</label>
-    <button class="account-secondary" type="button" id="gs-save-personal">Сохранить персонализацию</button>
-   </div>
-   <div class="account-actions"><button class="account-submit" type="button" id="gs-save-profile">Сохранить имя</button><button class="account-secondary" type="button" id="gs-open-settings">Персонализация</button><button class="account-secondary" type="button" id="gs-signout">Выйти</button></div>
-  </div>
-  <div class="account-status" id="gs-account-status" role="status" aria-live="polite"></div>
- </section>
-</div>
-<script>
-(()=>{
- 'use strict';
- const SUPABASE_URL='https://dglpfxzaewerskookeiw.supabase.co';
- const SUPABASE_PUBLISHABLE_KEY='sb_publishable_RjqLO6BaU4PM4YTHPG49ig_MnnHXhk6';
- const $=id=>document.getElementById(id);
- const modal=$('gs-account-modal'), status=$('gs-account-status'), authView=$('gs-auth-view'), userView=$('gs-user-view');
- let client=null, currentUser=null, currentProfile=null, refreshPromise=null;
- function message(text,type=''){status.textContent=text;status.className='account-status'+(type?' '+type:'');}
- function open(){modal.hidden=false;message('Проверяем аккаунт…');refresh().catch(err=>message(err.message||'Не удалось загрузить аккаунт.','error'));}
- function close(){modal.hidden=true;}
- function redirectAfterAuth(){return location.origin+location.pathname;}
- async function startDiscordLogin(){
-  if(!client)return;
-  const button=$('gs-discord-login');button.disabled=true;message('Открываем Discord…');
-  try{const {error}=await client.auth.signInWithOAuth({provider:'discord',options:{redirectTo:redirectAfterAuth(),scopes:'identify'}});if(error)throw error;}
-  catch(err){message(err.message||'Не удалось начать вход через Discord.','error');button.disabled=false;}
- }
- async function refresh(){
-  if(!client)return;
-  if(refreshPromise)return refreshPromise;
-  refreshPromise=(async()=>{
-   const {data,error:sessionError}=await client.auth.getSession();
-   if(sessionError)throw sessionError;
-   const session=data?.session||null;
-   currentUser=session?.user||null;
-   if(!currentUser){
-    currentProfile=null;authView.hidden=false;userView.hidden=true;
-    $('gs-discord-login').disabled=false;
-    $('gs-account-launcher').textContent='♙';$('gs-account-launcher').title='Войти через Discord';
-    return;
-   }
-   const cloud=currentUser.user_metadata?.glass_sea_settings;
-   const marker='gs-personal-sync-'+currentUser.id;
-   if(sessionStorage.getItem(marker)!=='1'){
-    if(cloud&&Object.keys(cloud).length)localStorage.setItem('glassSeaSettings',JSON.stringify(cloud));
-    else localStorage.removeItem('glassSeaSettings');
-    sessionStorage.setItem(marker,'1');
-    if(typeof applySettings==='function')applySettings();
-   }
-   const {data:profile,error:profileError}=await client.from('profiles').select('username,role').eq('user_id',currentUser.id).maybeSingle();
-   if(profileError)console.warn('Glass Sea profile:',profileError.message);
-   currentProfile=profile||null;
-   authView.hidden=true;userView.hidden=false;
-   const meta=currentUser.user_metadata||{};
-   const discordName=meta.global_name||meta.full_name||meta.name||meta.user_name||meta.preferred_username||'Discord';
-   $('gs-user-email').textContent='Discord · '+discordName;
-   $('gs-username').value=currentProfile?.username||'';
-   $('gs-user-role').textContent=currentProfile?.role==='admin'?'Администратор':'Пользователь';
-   const personal=meta.glass_sea_settings||{};
-   $('gs-profile-theme').value=personal.theme||'blue';
-   $('gs-profile-glow').checked=personal.glow!==false;
-   $('gs-profile-animations').checked=personal.animations!==false;
-   $('gs-account-launcher').textContent='♙';
-   $('gs-account-launcher').title=currentProfile?.role==='admin'?'Администратор · Личный кабинет':'Личный кабинет';
-  })();
-  try{return await refreshPromise;}finally{refreshPromise=null;}
- }
- $('gs-open-settings').addEventListener('click',()=>{location.href='placeholder.html?page='+encodeURIComponent('Настройки');});
- $('gs-save-personal').addEventListener('click',async()=>{const current=getLocalPersonalSettings();current.theme=$('gs-profile-theme').value;current.glow=$('gs-profile-glow').checked;current.animations=$('gs-profile-animations').checked;try{const {error}=await client.auth.updateUser({data:{glass_sea_settings:current}});if(error)throw error;localStorage.setItem('glassSeaSettings',JSON.stringify(current));if(typeof applySettings==='function')applySettings();message('Персонализация сохранена в аккаунте.','success');}catch(err){message(err.message||'Не удалось сохранить персонализацию.','error');}});
- function getLocalPersonalSettings(){try{return JSON.parse(localStorage.getItem('glassSeaSettings')||'{}')}catch(_){return {}}}
- $('gs-account-launcher').addEventListener('click',open);$('gs-account-close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
- $('gs-discord-login').addEventListener('click',startDiscordLogin);
- $('gs-save-profile').addEventListener('click',async()=>{const username=$('gs-username').value.trim();if(!username){message('Имя не должно быть пустым.','error');return;}try{const {error}=await client.from('profiles').update({username}).eq('user_id',currentUser.id);if(error)throw error;await refresh();message('Имя сохранено.','success');}catch(err){message(err.message||'Не удалось сохранить имя.','error');}});
- $('gs-signout').addEventListener('click',async()=>{
-  const button=$('gs-signout');button.disabled=true;message('Выходим из аккаунта…');
-  try{
-   const {error}=await client.auth.signOut({scope:'local'});
-   if(error)throw error;
-   currentUser=null;currentProfile=null;
-   await refresh();
-   message('Ты вышел из аккаунта.','success');
-  }catch(err){message(err.message||'Не удалось выйти из аккаунта.','error');}
-  finally{button.disabled=false;}
- });
- function init(){if(!window.supabase?.createClient){message('Не удалось загрузить библиотеку авторизации. Проверь подключение к интернету.','error');return;}client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.glassSeaSavePersonalSettings=async settings=>{if(!currentUser)return;const {error}=await client.auth.updateUser({data:{glass_sea_settings:settings}});if(error)throw error;};client.auth.onAuthStateChange(()=>{setTimeout(()=>refresh().catch(err=>message(err.message||'Ошибка обновления аккаунта.','error')),0);});refresh().catch(err=>message(err.message||'Не удалось загрузить аккаунт.','error'));}
- init();
-})();
 </script>
 
 
