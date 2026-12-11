@@ -1137,5 +1137,32 @@ body.ui-hidden #ui-toggle-button.ui-toggle-button {display:flex!important;opacit
 #ui-toggle-button.ui-toggle-button {top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;left:auto!important;right:12px!important;width:56px!important;height:56px!important;}
 }
 </style>
+
+
+<style id="glass-sea-ui-toggle-position-conflict-fix">
+/* Старые правила с left не должны уводить кнопку при открытии вкладки.
+   Сохраняем такое же положение, как на placeholder.html. */
+#sidebar.open ~ #ui-toggle-button.ui-toggle-button,
+#sidebar.sidebar.open ~ #ui-toggle-button.ui-toggle-button {
+  left:auto!important;
+  right:22px!important;
+  top:auto!important;
+  bottom:22px!important;
+  transform:none!important;
+}
+@media(max-width:680px) {
+  #sidebar.open ~ #ui-toggle-button.ui-toggle-button,
+  #sidebar.sidebar.open ~ #ui-toggle-button.ui-toggle-button {
+    left:auto!important;
+    right:12px!important;
+    top:auto!important;
+    bottom:calc(14px + env(safe-area-inset-bottom))!important;
+    width:56px!important;
+    height:56px!important;
+    transform:none!important;
+  }
+}
+</style>
+
 </body>
 </html>
